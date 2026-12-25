@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { Intro } from "@/components/intro/Intro";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
       <body>
+        <Intro />
         <Providers>{children}</Providers>
       </body>
     </html>
