@@ -1,6 +1,6 @@
 "use node";
 
-import { action } from "./_generated/server";
+import { action, internalAction } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { v } from "convex/values";
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
@@ -98,7 +98,8 @@ export const login = action({
   },
 });
 
-export const bootstrapAdmin = action({
+/** Internal: run once from the CLI or dashboard to create the first owner. */
+export const bootstrapAdmin = internalAction({
   args: { name: v.string(), email: v.string(), password: v.string() },
   handler: async (ctx, args): Promise<{ adminId: string }> => {
     const name = args.name.trim();

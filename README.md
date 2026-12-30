@@ -76,7 +76,7 @@ To use Convex Cloud instead, run `npx convex login` then `npx convex dev --confi
 npx convex run seed:run
 ```
 
-Seeds categories, products, variants, homepage content, collections, coupons, sample reviews/orders and the initial admin account.
+Seeds categories, products, variants, homepage content, collections, coupons and sample reviews/orders.
 
 ### 4. Start the app
 
@@ -86,13 +86,22 @@ npm run dev
 
 Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin` for the dashboard.
 
-### Demo admin credentials
+### 5. Create the owner account
 
-| Email | Password | Role |
-| --- | --- | --- |
-| `admin@fcomkids.in` | `FcomAdmin@2026` | Owner |
+There is no default password. Create the first owner once, with a strong password of your own:
 
-> Change this password immediately after first login via **Admin → Store settings → Security & team** (or create a new owner and deactivate/lock the demo one).
+```bash
+npx convex run authNode:bootstrapAdmin '{"name":"Store Owner","email":"you@example.com","password":"<strong password>"}'
+```
+
+Add `--prod` to create it on the live backend. Never commit passwords to this repository.
+
+## Going live (Vercel + Convex)
+
+The live site needs a cloud Convex backend; a local one is reachable only from your own computer.
+`vercel.json` deploys the backend and builds the site against it. In Vercel, add the environment variable
+`CONVEX_DEPLOY_KEY` (Production) with a production deploy key from the Convex dashboard. Without it the build fails on
+purpose, and Vercel keeps serving the previous version.
 
 ---
 

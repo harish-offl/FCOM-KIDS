@@ -1,4 +1,4 @@
-import { mutation } from "./_generated/server";
+import { internalMutation } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -18,7 +18,8 @@ function variantSku(base: string, size: string) {
   return `${base}-${size.replace(/[^A-Za-z0-9]/g, "").toUpperCase()}`;
 }
 
-export const run = mutation({
+/** Internal so visitors cannot call it. The owner account is created separately with authNode:bootstrapAdmin. */
+export const run = internalMutation({
   args: {},
   handler: async (ctx) => {
     const existingProducts = await ctx.db.query("products").take(1);
@@ -26,21 +27,6 @@ export const run = mutation({
       .query("homepageContent")
       .withIndex("by_key", (q) => q.eq("key", "main"))
       .unique();
-    const existingAdmins = await ctx.db.query("adminUsers").take(1);
-    if (existingAdmins.length === 0) {
-      const now = Date.now();
-      await ctx.db.insert("adminUsers", {
-        name: "FCOM Owner",
-        email: "admin@fcomkids.in",
-        passwordHash:
-          "scrypt:83155ce99eaf2e98a0b137d361e3393b:a9012077601b83003622d14b1dc5b6cc960f786f002cc1e688951930a62a4fc83c562f9864bc88d7c6547e812cb1f149b71af2cc36288c7ff5a3dc0646fdfa55",
-        role: "owner",
-        active: true,
-        failedAttempts: 0,
-        createdAt: now,
-        updatedAt: now,
-      });
-    }
     if (existingProducts.length > 0 && existingHomepage) {
       return { seeded: false, message: "Store already contains data — seed skipped." };
     }
