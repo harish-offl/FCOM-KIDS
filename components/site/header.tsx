@@ -5,7 +5,8 @@ import { useSite } from "@/components/site-provider";
 import { useCart } from "@/components/cart-provider";
 import { useWishlist } from "@/components/wishlist-provider";
 import { Marquee } from "@/components/motion";
-import { Badge, Button, Dialog, DialogContent, DialogTitle, Input, SheetContent } from "@/components/ui";
+import { MobileNav } from "@/components/site/mobile-nav";
+import { Button, Dialog, DialogContent, DialogTitle, Input, SheetContent } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { useQuery } from "convex/react";
 import {
@@ -15,7 +16,7 @@ import {
   Package,
   Search,
   ShoppingBag,
-  Sparkles,
+  MessageCircle,
   User,
   X,
 } from "lucide-react";
@@ -24,12 +25,15 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 const NAV_LINKS = [
-  { label: "Shop", href: "/shop" },
+  { label: "New arrivals", href: "/shop?new=1" },
+  { label: "Shop all", href: "/shop" },
   { label: "Collections", href: "/collections" },
-  { label: "New Arrivals", href: "/shop?new=1" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
+
+const ICON_BUTTON = "relative h-11 w-11 items-center justify-center rounded-full text-fg transition hover:bg-card";
+const COUNT_BADGE = "absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-fg px-1 text-xs font-semibold text-bg";
 
 type Suggestion = {
   _id: string;
@@ -40,28 +44,16 @@ type Suggestion = {
   categoryName: string;
 };
 
-export function BrandMark({ compact = false }: { compact?: boolean }) {
+export function BrandMark() {
   const { config } = useSite();
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-plum text-cream shadow-soft sm:h-10 sm:w-10">
-        <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-          <circle cx="29" cy="11" r="6" fill="var(--brand-sunshine)" />
-          <path d="M9 26c4-8 9-12 16-12 1 7-2 14-10 17-3 1-6 1-8 0 0-2 1-3 2-5Z" fill="var(--brand-cream)" />
-          <circle cx="12" cy="31" r="1.8" fill="var(--brand-crimson)" />
-        </svg>
-      </span>
-      {!compact && (
-        <span className="flex flex-col leading-none">
-          <span className="font-display text-[1.35rem] font-extrabold tracking-tight text-fg">
-            {config?.logoText || "FCOM"}
-          </span>
-          <span className="mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.22em] text-muted">
-            {config?.tagline || "Fashion Comfort"}
-          </span>
-        </span>
-      )}
-    </span>
+    <img
+      src="/brand/fcom-logo.webp"
+      alt={config?.storeName || "FCOM Mens & Kids"}
+      width={1000}
+      height={390}
+      className="h-14 w-auto max-w-none lg:h-[4.25rem]"
+    />
   );
 }
 
@@ -76,7 +68,8 @@ export function Header() {
     | null
     | undefined;
 
-  const [scrolled, setScrolled] = useState(false);
+  const categories = useQuery(api.catalog.listCategories, {}) as { _id: string; name: string; slug: string }[] | undefined;
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [term, setTerm] = useState("");
@@ -88,13 +81,6 @@ export function Header() {
   const tickerReverse = config?.customisation?.announcementTickerDirection === "right";
   const showAnnouncement = announcement?.active !== false;
   const announcementText = announcement?.text?.trim() || "Free shipping on orders above ₹999 · New season drop is live";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setSearchOpen(false);
@@ -113,11 +99,10 @@ export function Header() {
 
   const announcementItems = useMemo(
     () => (
-      <span className="mx-5 inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] sm:text-xs">
-        <Sparkles className="h-3.5 w-3.5 text-sunshine" />
+      <span className="mx-8 inline-flex items-center gap-3 text-[13px] font-medium">
         {announcementText}
         {announcement?.linkLabel ? (
-          <Link href={announcement.linkHref || "/shop"} className="underline decoration-sunshine decoration-2 underline-offset-4 hover:text-sunshine">
+          <Link href={announcement.linkHref || "/shop"} className="font-semibold text-sunshine underline-offset-4 hover:underline">
             {announcement.linkLabel}
           </Link>
         ) : null}
@@ -133,15 +118,8 @@ export function Header() {
     router.push(query ? `/shop?search=${encodeURIComponent(query)}` : "/shop");
   };
 
-  const isActive = (href: string) => {
-    const base = href.split("?")[0];
-    if (base === "/") return pathname === "/";
-    if (href.includes("new=1")) return false;
-    return pathname === base || pathname.startsWith(`${base}/`);
-  };
-
   return (
-    <header className="sticky top-0 z-40">
+    <>
       {showAnnouncement && (
         <div className="relative overflow-hidden bg-espresso text-cream">
           {ticker ? (
@@ -158,90 +136,62 @@ export function Header() {
         </div>
       )}
 
-      <div
-        className={cn(
-          "border-b transition-all duration-300",
-          scrolled
-            ? "border-border bg-bg/90 shadow-[0_8px_30px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl"
-            : "border-transparent bg-bg/70 backdrop-blur-md",
-        )}
-      >
-        <div className="container-page flex h-16 items-center justify-between gap-3 sm:h-[4.5rem]">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/70 text-fg lg:hidden"
-              aria-label="Open menu"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <Link href="/" aria-label="FCOM Kids home" className="shrink-0">
-              <BrandMark />
-            </Link>
-          </div>
+      <header className="sticky top-0 z-40 border-b border-border bg-bg">
+        <div className="container-page flex h-16 items-center gap-3 lg:h-20 lg:gap-10">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-fg lg:hidden"
+            aria-label="Open menu"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+          <Link href="/" aria-label="FCOM Mens & Kids home" data-brand-logo className="shrink-0">
+            <BrandMark />
+          </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-semibold transition",
-                  isActive(link.href) ? "text-fg" : "text-muted hover:text-fg",
-                )}
-              >
-                {link.label}
-                {isActive(link.href) && (
-                  <span className="absolute inset-x-4 -bottom-0.5 h-[3px] rounded-full bg-plum" />
-                )}
-              </Link>
-            ))}
-            <Link href="/track-order" className="rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-fg">
-              Track Order
-            </Link>
-          </nav>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="hidden h-11 max-w-xl flex-1 items-center gap-3 rounded-full bg-card px-5 text-left text-sm text-muted transition hover:bg-fg/8 lg:flex"
+          >
+            <Search className="h-[18px] w-[18px] text-fg" /> Search for shirts, denim, co-ord sets
+          </button>
 
-          <div className="flex items-center gap-1 sm:gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-fg transition hover:bg-fg/5"
-              aria-label="Search products"
-            >
-              <Search className="h-[19px] w-[19px]" />
+          <div className="ml-auto flex items-center gap-1">
+            <button type="button" onClick={() => setSearchOpen(true)} className={cn(ICON_BUTTON, "flex lg:hidden")} aria-label="Search products">
+              <Search className="h-5 w-5" />
             </button>
-            <Link
-              href="/wishlist"
-              className="relative hidden h-10 w-10 items-center justify-center rounded-full text-fg transition hover:bg-fg/5 sm:flex"
-              aria-label="Wishlist"
-            >
-              <Heart className="h-[19px] w-[19px]" />
-              {wishlistCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-crimson px-1 text-[10px] font-bold text-cream">
-                  {wishlistCount}
-                </span>
-              )}
+            <Link href="/track-order" className="mr-3 hidden text-sm font-semibold text-fg underline-offset-4 hover:underline lg:block">
+              Track order
             </Link>
-            <Link
-              href="/account"
-              className="hidden h-10 w-10 items-center justify-center rounded-full text-fg transition hover:bg-fg/5 sm:flex"
-              aria-label="Account and orders"
-            >
-              <User className="h-[19px] w-[19px]" />
+            <Link href="/account" className={cn(ICON_BUTTON, "hidden sm:flex")} aria-label="Account and orders">
+              <User className="h-5 w-5" />
             </Link>
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="relative flex h-10 items-center gap-2 rounded-full bg-fg px-3.5 text-bg transition hover:opacity-90 sm:px-4"
-              aria-label={`Open cart with ${count} items`}
-            >
-              <ShoppingBag className="h-[18px] w-[18px]" />
-              <span className="text-xs font-bold uppercase tracking-wide">{count > 0 ? count : "Bag"}</span>
+            <Link href="/wishlist" className={cn(ICON_BUTTON, "hidden sm:flex")} aria-label={`Wishlist with ${wishlistCount} items`}>
+              <Heart className="h-5 w-5" />
+              {wishlistCount > 0 && <span className={COUNT_BADGE}>{wishlistCount}</span>}
+            </Link>
+            <button type="button" onClick={() => setDrawerOpen(true)} className={cn(ICON_BUTTON, "flex")} aria-label={`Open bag with ${count} items`}>
+              <ShoppingBag className="h-5 w-5" />
+              {count > 0 && <span className={COUNT_BADGE}>{count}</span>}
             </button>
           </div>
         </div>
-      </div>
+
+        <nav aria-label="Shop categories" className="container-page hidden h-12 items-center gap-7 text-sm font-semibold lg:flex">
+          <Link href="/shop?new=1" className="text-link underline-offset-8 hover:underline">New arrivals</Link>
+          <Link href="/shop" className="text-fg underline-offset-8 hover:underline">Shop all</Link>
+          {(categories ?? []).slice(0, 8).map((category) => (
+            <Link key={category._id} href={`/shop?category=${category.slug}`} className="whitespace-nowrap text-fg underline-offset-8 hover:underline">
+              {category.name.replace(/ Collection$/, "")}
+            </Link>
+          ))}
+          <Link href="/collections" className="ml-auto whitespace-nowrap text-muted underline-offset-8 hover:text-fg hover:underline">Collections</Link>
+        </nav>
+      </header>
+
+      <MobileNav onSearch={() => setSearchOpen(true)} />
 
       {/* Search dialog */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
@@ -281,7 +231,7 @@ export function Header() {
                         setSearchOpen(false);
                         router.push(`/shop?search=${encodeURIComponent(item)}`);
                       }}
-                      className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-fg transition hover:border-plum hover:text-plum"
+                      className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-fg transition hover:border-plum hover:text-link"
                     >
                       {item}
                     </button>
@@ -302,7 +252,7 @@ export function Header() {
               </div>
             ) : suggestions.length === 0 ? (
               <div className="py-8 text-center">
-                <p className="font-display text-lg font-bold">No matches for “{debounced}”</p>
+                <p className="font-display text-lg font-medium">No matches for “{debounced}”</p>
                 <p className="mt-1 text-sm text-muted">Try another style, fabric or collection.</p>
               </div>
             ) : (
@@ -321,7 +271,7 @@ export function Header() {
                       <p className="truncate font-semibold text-fg">{item.name}</p>
                       <p className="text-xs text-muted">{item.categoryName}</p>
                     </div>
-                    <span className="shrink-0 text-sm font-bold text-fg">₹{item.price.toLocaleString("en-IN")}</span>
+                    <span className="shrink-0 text-sm font-semibold text-fg">₹{item.price.toLocaleString("en-IN")}</span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-muted" />
                   </Link>
                 ))}
@@ -331,7 +281,7 @@ export function Header() {
                     setSearchOpen(false);
                     router.push(`/shop?search=${encodeURIComponent(debounced)}`);
                   }}
-                  className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-2.5 text-sm font-semibold text-fg transition hover:border-plum hover:text-plum"
+                  className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-2.5 text-sm font-semibold text-fg transition hover:border-plum hover:text-link"
                 >
                   See all results for “{debounced}” <ArrowRight className="h-4 w-4" />
                 </button>
@@ -362,25 +312,34 @@ export function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="flex items-center justify-between border-b border-border/70 py-3.5 font-display text-2xl font-bold text-fg transition hover:text-plum"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between border-b border-border/70 py-3.5 font-display text-xl font-medium text-fg transition hover:text-link"
                 >
                   {link.label}
                   <ArrowRight className="h-5 w-5 text-muted" />
                 </Link>
               ))}
             </nav>
+            <p className="mt-7 text-sm font-semibold text-muted">Categories</p>
+            <div className="mt-2 grid grid-cols-2 gap-x-4">
+              {(categories ?? []).map((category) => (
+                <Link key={category._id} href={`/shop?category=${category.slug}`} onClick={() => setMenuOpen(false)} className="py-2.5 text-[15px] font-medium text-fg">
+                  {category.name.replace(/ Collection$/, "")}
+                </Link>
+              ))}
+            </div>
             <div className="mt-6 grid grid-cols-2 gap-2.5">
               <Link href="/track-order" className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-sm font-semibold">
-                <Package className="h-4 w-4 text-plum" /> Track order
+                <Package className="h-4 w-4 text-link" /> Track order
               </Link>
               <Link href="/wishlist" className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-sm font-semibold">
-                <Heart className="h-4 w-4 text-crimson" /> Wishlist {wishlistCount > 0 ? `(${wishlistCount})` : ""}
+                <Heart className="h-4 w-4 " /> Wishlist {wishlistCount > 0 ? `(${wishlistCount})` : ""}
               </Link>
               <Link href="/account" className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-sm font-semibold">
-                <User className="h-4 w-4 text-plum" /> My account
+                <User className="h-4 w-4 text-link" /> My account
               </Link>
               <Link href="/contact" className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-sm font-semibold">
-                <Sparkles className="h-4 w-4 text-sunshine" /> Contact us
+                <MessageCircle className="h-4 w-4" /> Contact us
               </Link>
             </div>
           </div>
@@ -393,6 +352,6 @@ export function Header() {
           </div>
         </SheetContent>
       </Dialog>
-    </header>
+    </>
   );
 }

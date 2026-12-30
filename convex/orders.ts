@@ -171,6 +171,7 @@ export const createOrder = mutation({
       .unique();
 
     let upiReference: string | undefined;
+    let duplicateUpiNote: string | undefined;
     if (method === "cod") {
       if (!paymentSettings?.codEnabled) throw new Error("Cash on Delivery is currently unavailable.");
       if (paymentSettings.codMaxAmount != null && total > paymentSettings.codMaxAmount) {
@@ -186,14 +187,16 @@ export const createOrder = mutation({
       if (!upiReference || !/^[A-Za-z0-9]{6,30}$/.test(upiReference)) {
         throw new Error("Enter the UPI transaction / UTR reference number (6–30 letters or digits).");
       }
-      const duplicateReference = await ctx.db
+      const referenceTransactions = await ctx.db
         .query("paymentTransactions")
         .withIndex("by_upi_reference", (q) => q.eq("upiReference", upiReference))
-        .first();
-      if (duplicateReference) {
-        throw new Error(
-          "This UPI reference has already been submitted for another order. Please check your payment details or contact support.",
-        );
+        .collect();
+      for (const tx of referenceTransactions) {
+        if (tx.status === "failed" || tx.status === "refunded") continue;
+        const txOrder = await ctx.db.get("orders", tx.orderId);
+        if (txOrder && txOrder.orderStatus === "cancelled") continue;
+        duplicateUpiNote = `Duplicate UPI reference — previously used for order ${tx.orderNumber}. Review before verifying.`;
+        break;
       }
       if (!args.paymentProofStorageId) {
         throw new Error("Please upload a screenshot of your UPI payment.");
@@ -383,6 +386,7 @@ export const createOrder = mutation({
       upiReference: method === "upi" ? upiReference : undefined,
       proofStorageId: method === "upi" ? args.paymentProofStorageId : undefined,
       customerNote,
+      adminNote: method === "upi" ? duplicateUpiNote : undefined,
       createdAt: now,
       updatedAt: now,
     });
@@ -398,7 +402,9 @@ export const createOrder = mutation({
         method === "cod"
           ? "Cash on Delivery order placed"
           : method === "upi"
-            ? "UPI payment reference submitted — awaiting admin verification"
+            ? duplicateUpiNote
+              ? duplicateUpiNote
+              : "UPI payment reference submitted — awaiting admin verification"
             : "Razorpay order initiated",
       createdAt: now,
     });

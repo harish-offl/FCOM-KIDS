@@ -114,8 +114,7 @@ export function Marquee({
   reverse?: boolean;
   durationSeconds?: number;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={cn("flex overflow-hidden whitespace-nowrap", className)}>{children}</div>;
+  // Reduced motion is handled in globals.css, which keeps server and browser markup identical.
   return (
     <div className={cn("group flex overflow-hidden", className)}>
       <div

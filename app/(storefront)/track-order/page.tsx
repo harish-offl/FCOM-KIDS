@@ -76,16 +76,14 @@ export default function TrackOrderPage() {
   return (
     <div className="pb-16">
       <section className="relative overflow-hidden border-b border-border bg-card/40">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-plum/15 blur-3xl" />
-        <div className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-sunshine/25 blur-3xl" />
         <div className="container-page relative py-12 sm:py-16">
-          <p className="eyebrow text-plum">Where’s my parcel?</p>
-          <h1 className="mt-2 font-display text-5xl font-extrabold leading-[0.92] tracking-tight text-fg sm:text-6xl">Track your order.</h1>
+          <p className="eyebrow text-link">Where’s my parcel?</p>
+          <h1 className="mt-2 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Track your order.</h1>
           <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">Enter your order number and the mobile number you used at checkout to see live status and delivery updates.</p>
 
-          <form onSubmit={submit} noValidate className="mt-7 grid max-w-2xl gap-3 rounded-[1.8rem] border border-border bg-card p-4 shadow-soft sm:grid-cols-[1.1fr_1fr_auto] sm:items-end sm:p-5">
+          <form onSubmit={submit} noValidate className="mt-7 grid max-w-2xl gap-3 rounded-brand border border-border bg-card p-4 shadow-soft sm:grid-cols-[1.1fr_1fr_auto] sm:items-end sm:p-5">
             <div>
-              <label htmlFor="orderNumber" className="text-xs font-bold uppercase tracking-wider text-muted">Order number</label>
+              <label htmlFor="orderNumber" className="text-xs font-semibold text-muted">Order number</label>
               <Input
                 id="orderNumber"
                 value={orderNumber}
@@ -96,7 +94,7 @@ export default function TrackOrderPage() {
               />
             </div>
             <div>
-              <label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-muted">Mobile number</label>
+              <label htmlFor="phone" className="text-xs font-semibold text-muted">Mobile number</label>
               <div className="relative mt-1.5">
                 <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted">+91</span>
                 <Input
@@ -117,8 +115,8 @@ export default function TrackOrderPage() {
             {error ? <p className="text-xs font-semibold text-crimson sm:col-span-3">{error}</p> : null}
           </form>
           <p className="mt-3 text-xs text-muted">
-            Found your order number in your confirmation email? It looks like <span className="font-bold text-fg">FCOM-XXXXXX</span>. Lost it?{" "}
-            <Link href="/account" className="font-bold text-plum underline">Find all your orders</Link>.
+            Found your order number in your confirmation email? It looks like <span className="font-semibold text-fg">FCOM-XXXXXX</span>. Lost it?{" "}
+            <Link href="/account" className="font-semibold text-link underline">Find all your orders</Link>.
           </p>
         </div>
       </section>
@@ -131,12 +129,12 @@ export default function TrackOrderPage() {
               { icon: Truck, title: "See live progress", body: "From confirmation and packing to dispatch and delivery — every update shows up here." },
               { icon: MapPin, title: "Delivery updates", body: "Once shipped, you’ll see the courier partner and tracking number right here." },
             ].map((step, index) => (
-              <div key={step.title} className="rounded-[1.6rem] border border-border bg-card p-5">
+              <div key={step.title} className="rounded-brand border border-border bg-card p-5">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-plum/10 text-plum"><step.icon className="h-4.5 w-4.5" /></span>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-muted">Step {index + 1}</span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-plum/10 text-link"><step.icon className="h-4.5 w-4.5" /></span>
+                  <span className="text-xs font-semiboldst text-muted">Step {index + 1}</span>
                 </div>
-                <h2 className="mt-3 font-display text-lg font-extrabold text-fg">{step.title}</h2>
+                <h2 className="mt-3 font-display text-lg font-medium text-fg">{step.title}</h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted">{step.body}</p>
               </div>
             ))}
@@ -144,25 +142,25 @@ export default function TrackOrderPage() {
         ) : (
           <div className="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
             <div className="space-y-6">
-              <section className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7">
+              <section className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className={cn("flex h-12 w-12 items-center justify-center rounded-full", result.orderStatus === "cancelled" ? "bg-crimson/12 text-crimson" : "bg-plum/10 text-plum")}>
+                    <span className={cn("flex h-12 w-12 items-center justify-center rounded-full", result.orderStatus === "cancelled" ? "bg-crimson/12 text-crimson" : "bg-plum/10 text-link")}>
                       {result.orderStatus === "cancelled" ? <XCircle className="h-6 w-6" /> : <PackageCheck className="h-6 w-6" />}
                     </span>
                     <div>
                       <p className="eyebrow text-muted">Order #{result.orderNumber}</p>
-                      <h2 className="mt-1 font-display text-3xl font-extrabold text-fg">{titleCase(result.orderStatus)}</h2>
+                      <h2 className="mt-1 font-display text-3xl font-medium text-fg">{titleCase(result.orderStatus)}</h2>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <span className={cn("rounded-full border px-3 py-1 text-[11px] font-bold", statusBadgeClass(result.orderStatus))}>{titleCase(result.orderStatus)}</span>
-                    <span className={cn("rounded-full border px-3 py-1 text-[11px] font-bold", statusBadgeClass(result.paymentStatus))}>{PAYMENT_STATUS_LABELS[result.paymentStatus] ?? titleCase(result.paymentStatus)}</span>
+                    <span className={cn("rounded-full border px-3 py-1 text-xs font-semibold", statusBadgeClass(result.orderStatus))}>{titleCase(result.orderStatus)}</span>
+                    <span className={cn("rounded-full border px-3 py-1 text-xs font-semibold", statusBadgeClass(result.paymentStatus))}>{PAYMENT_STATUS_LABELS[result.paymentStatus] ?? titleCase(result.paymentStatus)}</span>
                   </div>
                 </div>
 
                 {result.orderStatus === "cancelled" ? (
-                  <div className="mt-5 rounded-2xl border border-crimson/30 bg-crimson/8 p-4 text-sm font-semibold text-crimson">
+                  <div className="mt-5 rounded-brand border border-crimson/30 bg-crimson/8 p-4 text-sm font-semibold text-crimson">
                     This order was cancelled on {formatStamp(result.cancelledAt)}.{" "}
                     {result.cancelReason ? <span className="font-normal">Reason: {result.cancelReason}</span> : null}
                   </div>
@@ -181,12 +179,12 @@ export default function TrackOrderPage() {
                         <li key={step.label} className="relative flex gap-3 pb-5 sm:flex-col sm:items-center sm:gap-2 sm:pb-0 sm:text-center">
                           {!isLast ? <span className={cn("absolute left-[15px] top-8 hidden h-0.5 w-full sm:block", nextDone ? "bg-plum" : "bg-border")} /> : null}
                           {!isLast ? <span className={cn("absolute left-[15px] top-8 h-full w-0.5 sm:hidden", nextDone ? "bg-plum" : "bg-border")} /> : null}
-                          <span className={cn("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-extrabold", step.done ? "border-plum bg-plum text-cream" : "border-border bg-card text-muted")}>
+                          <span className={cn("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold", step.done ? "border-plum bg-plum text-cream" : "border-border bg-card text-muted")}>
                             {step.done ? <Check className="h-4 w-4" /> : index + 1}
                           </span>
                           <div className="sm:px-1">
-                            <p className={cn("text-xs font-extrabold uppercase tracking-wide", step.done ? "text-fg" : "text-muted")}>{step.label}</p>
-                            <p className="mt-0.5 text-[11px] leading-snug text-muted">{step.at ? formatStamp(step.at) : "Pending"}</p>
+                            <p className={cn("text-xs font-semibold", step.done ? "text-fg" : "text-muted")}>{step.label}</p>
+                            <p className="mt-0.5 text-xs leading-snug text-muted">{step.at ? formatStamp(step.at) : "Pending"}</p>
                           </div>
                         </li>
                       );
@@ -195,16 +193,16 @@ export default function TrackOrderPage() {
                 )}
 
                 {result.trackingNumber ? (
-                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl bg-bg p-4 text-xs">
-                    <span className="flex items-center gap-1.5 font-bold text-fg"><Truck className="h-4 w-4 text-plum" /> {result.trackingCourier || "Courier"}</span>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-brand bg-bg p-4 text-xs">
+                    <span className="flex items-center gap-1.5 font-semibold text-fg"><Truck className="h-4 w-4 text-link" /> {result.trackingCourier || "Courier"}</span>
                     <span className="font-mono font-semibold text-fg">{result.trackingNumber}</span>
                     <span className="flex items-center gap-1 text-muted"><Clock className="h-3.5 w-3.5" /> Updated {formatStamp(result.updatedAt)}</span>
                   </div>
                 ) : null}
               </section>
 
-              <section className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7">
-                <h2 className="flex items-center gap-2.5 font-display text-2xl font-extrabold text-fg"><ShoppingBag className="h-5 w-5 text-plum" /> Items</h2>
+              <section className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7">
+                <h2 className="flex items-center gap-2.5 font-display text-2xl font-medium text-fg"><ShoppingBag className="h-5 w-5 text-link" /> Items</h2>
                 <ul className="mt-4 divide-y divide-border">
                   {result.items.map((item, index) => (
                     <li key={index} className="flex gap-4 py-4 first:pt-0 last:pb-0">
@@ -212,10 +210,10 @@ export default function TrackOrderPage() {
                         {item.image ? <img src={item.image} alt={item.name} className="h-full w-full object-cover" /> : null}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-display text-base font-extrabold leading-snug text-fg">{item.name}</p>
+                        <p className="font-display text-base font-medium leading-snug text-fg">{item.name}</p>
                         <p className="mt-1 text-xs text-muted">Size {item.size} · {item.colour} · Qty {item.quantity}</p>
                       </div>
-                      <span className="shrink-0 font-display text-base font-extrabold text-fg">{formatINR(item.lineTotal)}</span>
+                      <span className="shrink-0 font-display text-base font-medium text-fg">{formatINR(item.lineTotal)}</span>
                     </li>
                   ))}
                 </ul>
@@ -223,22 +221,22 @@ export default function TrackOrderPage() {
             </div>
 
             <aside className="space-y-5">
-              <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-soft">
-                <h2 className="font-display text-xl font-extrabold text-fg">Details</h2>
+              <div className="rounded-brand border border-border bg-card p-5 shadow-soft">
+                <h2 className="font-display text-xl font-medium text-fg">Details</h2>
                 <dl className="mt-4 space-y-2.5 text-sm">
                   <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="font-semibold text-fg">{formatINR(result.subtotal)}</dd></div>
                   {result.discount > 0 ? <div className="flex justify-between text-emerald-700"><dt>Discount {result.couponCode ? `(${result.couponCode})` : ""}</dt><dd className="font-semibold">− {formatINR(result.discount)}</dd></div> : null}
                   <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd className="font-semibold text-fg">{result.shippingCharge === 0 ? "Free" : formatINR(result.shippingCharge)}</dd></div>
-                  <div className="flex justify-between border-t border-border pt-3"><dt className="font-display text-base font-extrabold text-fg">Total</dt><dd className="font-display text-xl font-extrabold text-fg">{formatINR(result.total)}</dd></div>
+                  <div className="flex justify-between border-t border-border pt-3"><dt className="font-display text-base font-medium text-fg">Total</dt><dd className="font-display text-xl font-medium text-fg">{formatINR(result.total)}</dd></div>
                 </dl>
                 <div className="mt-4 space-y-1.5 border-t border-border pt-4 text-xs">
                   <p className="flex justify-between gap-3"><span className="text-muted">Payment</span><span className="text-right font-semibold text-fg">{PAYMENT_METHOD_LABELS[result.paymentMethod] ?? titleCase(result.paymentMethod)}</span></p>
                   <p className="flex justify-between gap-3"><span className="text-muted">Placed</span><span className="text-right font-semibold text-fg">{formatStamp(result.createdAt)}</span></p>
                 </div>
               </div>
-              <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm">
-                <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-fg"><MapPin className="h-4 w-4 text-plum" /> Delivering to</h2>
-                <p className="mt-3 text-sm font-bold text-fg">{result.customerName}</p>
+              <div className="rounded-brand border border-border bg-card p-5 shadow-sm">
+                <h2 className="flex items-center gap-2 font-display text-xl font-medium text-fg"><MapPin className="h-4 w-4 text-link" /> Delivering to</h2>
+                <p className="mt-3 text-sm font-semibold text-fg">{result.customerName}</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">
                   {result.shippingAddress.line1}
                   {result.shippingAddress.line2 ? <><br />{result.shippingAddress.line2}</> : null}

@@ -73,11 +73,11 @@ export default function CheckoutSuccessPage() {
   if (!token || !looksLikeId || order === null || order === undefined) {
     return (
       <div className="flex min-h-[75vh] items-center justify-center bg-gradient-to-br from-emerald-700 via-emerald-600 to-green-600 px-4 py-16">
-        <div className="w-full max-w-md rounded-[2rem] bg-white p-7 text-center shadow-2xl">
+        <div className="w-full max-w-md rounded-brand bg-white p-7 text-center shadow-2xl">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
             <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-fg">Order not found</h1>
+          <h1 className="mt-4 font-display text-3xl font-medium text-fg">Order not found</h1>
           <p className="mt-2 text-sm text-muted">
             We couldn’t verify this order link. If you just placed an order, check your email or track it with your order number and mobile number.
           </p>
@@ -121,12 +121,10 @@ export default function CheckoutSuccessPage() {
 
   return (
     <div className="relative min-h-[85vh] overflow-hidden bg-gradient-to-br from-emerald-700 via-emerald-600 to-green-600">
-      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-lime-300/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-emerald-300/25 blur-3xl" />
 
       <div className="container-page relative py-10 sm:py-14">
         <div className="mx-auto max-w-2xl">
-          <div className="rounded-[2rem] bg-white/95 p-5 shadow-2xl backdrop-blur sm:p-8">
+          <div className="rounded-brand bg-white/95 p-5 shadow-2xl backdrop-blur sm:p-8">
             <CheckoutProgress current={3} />
 
             <div className="flex flex-col items-center text-center">
@@ -138,7 +136,7 @@ export default function CheckoutSuccessPage() {
                 )}
               </div>
               <p className="mt-5 eyebrow text-emerald-700">Order #{order.orderNumber}</p>
-              <h1 className="mt-2 font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-fg sm:text-5xl">
+              <h1 className="mt-2 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">
                 {headline}
               </h1>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
@@ -146,60 +144,60 @@ export default function CheckoutSuccessPage() {
               </p>
             </div>
 
-            <div className="mt-7 grid gap-3 rounded-2xl border border-emerald-600/20 bg-emerald-50 p-4 text-sm sm:grid-cols-3">
+            <div className="mt-7 grid gap-3 rounded-brand border border-emerald-600/20 bg-emerald-50 p-4 text-sm sm:grid-cols-3">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Amount</p>
-                <p className="mt-0.5 font-display text-xl font-extrabold text-fg">{formatINR(order.total)}</p>
+                <p className="text-xs font-semibold text-muted">Amount</p>
+                <p className="mt-0.5 font-display text-xl font-medium text-fg">{formatINR(order.total)}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Items</p>
-                <p className="mt-0.5 font-display text-xl font-extrabold text-fg">
+                <p className="text-xs font-semibold text-muted">Items</p>
+                <p className="mt-0.5 font-display text-xl font-medium text-fg">
                   {order.itemCount} {order.itemCount === 1 ? "piece" : "pieces"}
                 </p>
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Payment</p>
-                <p className="mt-0.5 font-display text-xl font-extrabold text-fg">
+                <p className="text-xs font-semibold text-muted">Payment</p>
+                <p className="mt-0.5 font-display text-xl font-medium text-fg">
                   {order.paymentMethod === "cod" ? "COD" : order.paymentMethod === "upi" ? "UPI" : "Razorpay"}
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 flex items-start gap-3 rounded-2xl border border-border bg-bg p-4 text-xs leading-relaxed text-muted">
+            <div className="mt-4 flex items-start gap-3 rounded-brand border border-border bg-bg p-4 text-xs leading-relaxed text-muted">
               {isUpiPending ? (
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
               ) : isCod ? (
-                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-plum" />
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-link" />
               ) : isPaid ? (
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
               ) : (
-                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-plum" />
+                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-link" />
               )}
               <div>
                 {isUpiPending ? (
                   <>
-                    <span className="font-bold text-fg">Awaiting payment verification.</span> We’ll update this page and
+                    <span className="font-semibold text-fg">Awaiting payment verification.</span> We’ll update this page and
                     your order status as soon as our team confirms your UPI payment. You can safely close this page —
                     your order is saved.
                   </>
                 ) : isFailed ? (
                   <>
-                    <span className="font-bold text-fg">Payment failed or was rejected.</span> No payment has been
+                    <span className="font-semibold text-fg">Payment failed or was rejected.</span> No payment has been
                     confirmed for this order. Please reach out to support before trying again.
                   </>
                 ) : isCod ? (
                   <>
-                    <span className="font-bold text-fg">Cash on Delivery.</span> Please keep{" "}
-                    <span className="font-bold text-fg">{formatINR(order.total)}</span> ready when your order arrives.
+                    <span className="font-semibold text-fg">Cash on Delivery.</span> Please keep{" "}
+                    <span className="font-semibold text-fg">{formatINR(order.total)}</span> ready when your order arrives.
                   </>
                 ) : isPaid ? (
                   <>
-                    <span className="font-bold text-fg">Payment confirmed.</span> Your order is now being prepared for
+                    <span className="font-semibold text-fg">Payment confirmed.</span> Your order is now being prepared for
                     dispatch. We’ll share tracking details soon.
                   </>
                 ) : (
                   <>
-                    <span className="font-bold text-fg">Your order is confirmed.</span> We’ve sent the details to{" "}
+                    <span className="font-semibold text-fg">Your order is confirmed.</span> We’ve sent the details to{" "}
                     {order.customerEmail}.
                   </>
                 )}
@@ -209,15 +207,15 @@ export default function CheckoutSuccessPage() {
             <ol className="mt-5 grid gap-3 text-xs text-muted sm:grid-cols-3">
               <li className="flex items-start gap-2 rounded-xl border border-border p-3">
                 <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                <span><span className="font-bold text-fg">Order received.</span> Stock is reserved for you.</span>
+                <span><span className="font-semibold text-fg">Order received.</span> Stock is reserved for you.</span>
               </li>
               <li className="flex items-start gap-2 rounded-xl border border-border p-3">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                <span><span className="font-bold text-fg">{isUpiPending ? "Payment verification." : "Order confirmation."}</span> {isUpiPending ? "Our team checks your UPI reference." : "We confirm your order quickly."}</span>
+                <span><span className="font-semibold text-fg">{isUpiPending ? "Payment verification." : "Order confirmation."}</span> {isUpiPending ? "Our team checks your UPI reference." : "We confirm your order quickly."}</span>
               </li>
               <li className="flex items-start gap-2 rounded-xl border border-border p-3">
                 <Truck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                <span><span className="font-bold text-fg">Packed & shipped.</span> Tracking details follow.</span>
+                <span><span className="font-semibold text-fg">Packed & shipped.</span> Tracking details follow.</span>
               </li>
             </ol>
 

@@ -19,11 +19,11 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-fg text-bg hover:opacity-90 shadow-soft",
-        plum: "bg-plum text-cream hover:brightness-110 shadow-soft",
-        sunshine: "bg-sunshine text-espresso hover:brightness-105 shadow-soft",
-        crimson: "bg-crimson text-cream hover:brightness-110 shadow-soft",
-        outline: "border border-border bg-transparent text-fg hover:bg-fg/5",
+        default: "bg-fg text-bg hover:bg-fg/85",
+        plum: "bg-fg text-bg hover:bg-link",
+        sunshine: "bg-sunshine text-espresso hover:brightness-95",
+        crimson: "bg-crimson text-espresso hover:brightness-95",
+        outline: "border border-fg/25 bg-transparent text-fg hover:border-fg",
         ghost: "text-fg hover:bg-fg/5",
         subtle: "bg-fg/5 text-fg hover:bg-fg/10",
         link: "text-fg underline-offset-4 hover:underline rounded-none px-0",
@@ -31,7 +31,7 @@ export const buttonVariants = cva(
       size: {
         sm: "h-9 px-4 text-xs",
         default: "h-11 px-5",
-        lg: "h-13 px-7 text-base",
+        lg: "h-13 px-7 text-[15px]",
         icon: "h-10 w-10",
         iconSm: "h-8 w-8",
       },
@@ -99,7 +99,7 @@ export const Label = forwardRef<HTMLLabelElement, React.ComponentPropsWithoutRef
   ({ className, ...props }, ref) => (
     <LabelPrimitive.Root
       ref={ref}
-      className={cn("text-xs font-semibold uppercase tracking-wide text-muted", className)}
+      className={cn("text-[13px] font-semibold text-fg", className)}
       {...props}
     />
   ),
@@ -130,16 +130,16 @@ export const Badge = ({
 }: React.HTMLAttributes<HTMLSpanElement> & { variant?: "default" | "plum" | "sunshine" | "crimson" | "outline" | "success" }) => {
   const styles: Record<string, string> = {
     default: "bg-fg/8 text-fg border-transparent",
-    plum: "bg-plum text-cream border-transparent",
+    plum: "bg-bg text-fg border-transparent",
     sunshine: "bg-sunshine text-espresso border-transparent",
-    crimson: "bg-crimson text-cream border-transparent",
+    crimson: "bg-crimson text-espresso border-transparent",
     outline: "border-border bg-transparent text-fg",
     success: "bg-emerald-600/15 text-emerald-700 border-emerald-600/25",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-5",
+        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-semibold leading-5",
         styles[variant],
         className,
       )}
@@ -223,7 +223,7 @@ export const TabsList = forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.List
     ref={ref}
-    className={cn("inline-flex items-center gap-1 rounded-full border border-border bg-card p-1", className)}
+    className={cn("inline-flex items-center gap-6 border-b border-border", className)}
     {...props}
   />
 ));
@@ -235,7 +235,7 @@ export const TabsTrigger = forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-fg data-[state=active]:bg-fg data-[state=active]:text-bg",
+      "inline-flex items-center justify-center -mb-px whitespace-nowrap border-b-2 border-transparent py-3 text-sm font-semibold text-muted transition hover:text-fg data-[state=active]:border-fg data-[state=active]:text-fg",
       className,
     )}
     {...props}
@@ -296,7 +296,7 @@ export const DialogContent = forwardRef<
   const sizes = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl", xl: "max-w-5xl" };
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm data-[state=open]:animate-[fade-in_0.2s_ease-out]" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-espresso/50 data-[state=open]:animate-[fade-in_0.2s_ease-out]" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
@@ -323,7 +323,7 @@ export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLD
 }
 
 export function DialogTitle({ className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title className={cn("font-display text-xl font-bold text-fg", className)} {...props} />;
+  return <DialogPrimitive.Title className={cn("font-display text-xl font-medium text-fg", className)} {...props} />;
 }
 
 export function DialogDescription({ className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>) {
@@ -343,7 +343,7 @@ export const SheetContent = forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { side?: "right" | "left" }
 >(({ className, children, side = "right", ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm data-[state=open]:animate-[fade-in_0.2s_ease-out]" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-espresso/50 data-[state=open]:animate-[fade-in_0.2s_ease-out]" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
@@ -373,9 +373,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/60 px-6 py-14 text-center", className)}>
-      {icon ? <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-plum/10 text-plum">{icon}</div> : null}
-      <h3 className="font-display text-xl font-bold text-fg">{title}</h3>
+    <div className={cn("flex flex-col items-center justify-center rounded-brand bg-card px-6 py-14 text-center", className)}>
+      {icon ? <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-bg text-fg">{icon}</div> : null}
+      <h3 className="font-display text-xl font-medium text-fg">{title}</h3>
       {description ? <p className="mt-2 max-w-md text-sm text-muted">{description}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>

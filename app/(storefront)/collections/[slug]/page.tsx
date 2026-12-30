@@ -26,10 +26,10 @@ export default function CollectionDetailPage() {
   if (collection === undefined) {
     return (
       <div className="container-page py-10">
-        <Skeleton className="h-[280px] w-full rounded-[2rem]" />
+        <Skeleton className="h-[280px] w-full rounded-brand" />
         <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="aspect-[4/5] w-full rounded-[1.4rem]" />
+            <Skeleton key={i} className="aspect-[4/5] w-full rounded-brand" />
           ))}
         </div>
       </div>
@@ -66,16 +66,16 @@ export default function CollectionDetailPage() {
       </div>
 
       <section className="container-page mt-5">
-        <div className="relative overflow-hidden rounded-[2rem] bg-espresso text-cream sm:rounded-[2.5rem]">
+        <div className="relative overflow-hidden rounded-brand bg-espresso text-cream sm:rounded-brand">
           {collection.image ? (
             <img src={collection.image} alt={collection.title} className="absolute inset-0 h-full w-full object-cover opacity-65" />
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-r from-espresso/95 via-espresso/70 to-espresso/20" />
           <div className="relative z-10 flex min-h-[300px] max-w-2xl flex-col justify-end px-6 py-8 sm:min-h-[360px] sm:px-10 sm:py-12">
             {collection.badge ? <Badge variant="sunshine" className="self-start">{collection.badge}</Badge> : null}
-            <h1 className="mt-4 font-display text-5xl font-extrabold leading-[0.9] tracking-tight sm:text-6xl">{collection.title}</h1>
+            <h1 className="mt-4 font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl">{collection.title}</h1>
             {collection.description ? <p className="mt-4 max-w-xl text-sm leading-relaxed text-cream/85 sm:text-base">{collection.description}</p> : null}
-            <p className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-sunshine">
+            <p className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-sunshine">
               <Sparkles className="h-4 w-4" /> {collection.products.length} {collection.products.length === 1 ? "style" : "styles"} in this edit
             </p>
           </div>
@@ -97,8 +97,8 @@ export default function CollectionDetailPage() {
           <>
             <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="eyebrow text-plum">Shop the edit</p>
-                <h2 className="mt-1.5 font-display text-3xl font-extrabold sm:text-4xl">Pieces in {collection.title}</h2>
+                <p className="eyebrow text-link">Shop the edit</p>
+                <h2 className="mt-1.5 font-display text-3xl font-medium sm:text-4xl">Pieces in {collection.title}</h2>
               </div>
               <Button asChild variant="outline" size="sm">
                 <Link href="/collections">All collections</Link>

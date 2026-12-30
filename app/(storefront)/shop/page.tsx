@@ -5,7 +5,7 @@ import { ProductGrid, type ProductCardData } from "@/components/site/product-car
 import { Badge, Button, EmptyState, Input, Select, SheetContent, Dialog, DialogTitle, Skeleton } from "@/components/ui";
 import { cn, formatINR } from "@/lib/utils";
 import { useQuery } from "convex/react";
-import { ArrowRight, Check, Filter, PackageSearch, Search, SlidersHorizontal, Sparkles, Star, X } from "lucide-react";
+import { ArrowRight, Check, Filter, PackageSearch, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
@@ -59,9 +59,9 @@ function FilterPanel({
   return (
     <div className="space-y-7">
       <div className="flex items-center justify-between">
-        <p className="font-display text-lg font-extrabold text-fg">Filters</p>
+        <p className="font-display text-lg font-medium text-fg">Filters</p>
         {activeCount > 0 ? (
-          <button type="button" onClick={onClear} className="text-xs font-bold text-plum hover:underline">
+          <button type="button" onClick={onClear} className="text-xs font-semibold text-link hover:underline">
             Clear all ({activeCount})
           </button>
         ) : null}
@@ -74,7 +74,7 @@ function FilterPanel({
             type="button"
             onClick={() => toggleCategory("")}
             className={cn(
-              "flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold transition",
+              "flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition",
               !selectedCategory ? "bg-fg text-bg" : "text-fg hover:bg-fg/5",
             )}
           >
@@ -87,7 +87,7 @@ function FilterPanel({
               type="button"
               onClick={() => toggleCategory(cat.slug)}
               className={cn(
-                "flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold transition",
+                "flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition",
                 selectedCategory === cat.slug ? "bg-fg text-bg" : "text-fg hover:bg-fg/5",
               )}
             >
@@ -109,8 +109,8 @@ function FilterPanel({
                 type="button"
                 onClick={() => toggleSize(size)}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-bold transition",
-                  active ? "border-plum bg-plum text-cream" : "border-border bg-card text-fg hover:border-plum/60",
+                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition",
+                  active ? "border-fg bg-fg text-bg" : "border-border bg-card text-fg hover:border-plum/60",
                 )}
                 aria-pressed={active}
               >
@@ -311,10 +311,8 @@ function ShopContent() {
   return (
     <div>
       {/* Page header */}
-      <section className="relative overflow-hidden border-b border-border bg-card/40">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sunshine/25 blur-3xl" />
-        <div className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-plum/15 blur-3xl" />
-        <div className="container-page relative py-10 sm:py-14">
+      <section className="relative">
+        <div className="container-page relative pt-7 sm:pt-10">
           <nav className="flex items-center gap-1.5 text-xs font-semibold text-muted" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-fg">Home</Link>
             <span>/</span>
@@ -322,31 +320,13 @@ function ShopContent() {
           </nav>
           <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="eyebrow text-plum">The full collection</p>
-              <h1 className="mt-2 font-display text-5xl font-extrabold leading-[0.92] tracking-tight text-fg sm:text-6xl lg:text-7xl">
+              <h1 className="mt-2 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">
                 {isNew ? "New arrivals" : isBest ? "Best sellers" : category ? (facets?.categories.find((c) => c.slug === category)?.name ?? "Shop") : "Shop all styles"}
               </h1>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
                 Playful, comfy and ready for whatever the day brings. Filter by size, price and category to find their next favourite.
               </p>
             </div>
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                setDebouncedSearch(searchInput.trim());
-                updateParams({ search: searchInput.trim() || null });
-              }}
-              className="relative w-full max-w-md"
-            >
-              <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <Input
-                value={searchInput}
-                onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="Search denim, shirts, co-ords..."
-                className="h-12 rounded-full pl-11 pr-4"
-                aria-label="Search products"
-              />
-            </form>
           </div>
         </div>
       </section>
@@ -355,13 +335,13 @@ function ShopContent() {
       {banners && banners.length > 0 && (
         <div className="container-page pt-6">
           {banners.slice(0, 1).map((banner) => (
-            <div key={banner._id} className="relative overflow-hidden rounded-[1.8rem] bg-plum text-cream">
-              {banner.image ? <img src={banner.image} alt={banner.title} className="absolute inset-0 h-full w-full object-cover opacity-60" /> : null}
+            <div key={banner._id} className="relative overflow-hidden rounded-brand bg-plum text-cream">
+              {banner.image ? <img src={banner.image.includes("/api/placeholder") ? "/images/festive-kids.jpg" : banner.image} alt={banner.title} className="absolute inset-0 h-full w-full object-cover opacity-60" /> : null}
               <div className="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/55 to-transparent" />
               <div className="relative z-10 flex flex-col gap-3 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-9">
                 <div>
                   {banner.badge ? <Badge variant="sunshine">{banner.badge}</Badge> : null}
-                  <h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">{banner.title}</h2>
+                  <h2 className="mt-2 font-display text-2xl font-medium sm:text-3xl">{banner.title}</h2>
                   {banner.description ? <p className="mt-1 max-w-xl text-sm text-cream/80">{banner.description}</p> : null}
                 </div>
                 {banner.ctaLabel ? (
@@ -376,10 +356,10 @@ function ShopContent() {
       )}
 
       <div className="container-page py-8 sm:py-10">
-        <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
           {/* Desktop filters */}
           <aside className="hidden lg:block">
-            <div className="sticky top-28 rounded-[1.6rem] border border-border bg-card p-5 shadow-sm">
+            <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-3">
               <FilterPanel {...filterProps} />
             </div>
           </aside>
@@ -401,7 +381,7 @@ function ShopContent() {
                   <SlidersHorizontal className="h-4 w-4" /> Filters {activeChips.length > 0 ? `(${activeChips.length})` : ""}
                 </Button>
                 <div className="flex items-center gap-2">
-                  <span className="hidden text-xs font-bold uppercase tracking-wider text-muted sm:inline">Sort</span>
+                  <span className="hidden text-xs font-semibold text-muted sm:inline">Sort</span>
                   <Select
                     value={sort}
                     onChange={(event) => updateParams({ sort: event.target.value === "newest" ? null : event.target.value })}
@@ -425,22 +405,22 @@ function ShopContent() {
                     key={chip.label}
                     type="button"
                     onClick={chip.onRemove}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-plum/30 bg-plum/10 px-3 py-1.5 text-xs font-bold text-plum transition hover:bg-plum hover:text-cream"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-card px-3 py-2 text-[13px] font-semibold text-fg transition hover:bg-fg hover:text-bg"
                   >
                     {chip.label} <X className="h-3 w-3" />
                   </button>
                 ))}
-                <button type="button" onClick={clearAll} className="text-xs font-bold text-muted underline-offset-2 hover:text-fg hover:underline">
+                <button type="button" onClick={clearAll} className="text-xs font-semibold text-muted underline-offset-2 hover:text-fg hover:underline">
                   Clear all
                 </button>
               </div>
             )}
 
             {result === undefined ? (
-              <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-3">
                 {Array.from({ length: 8 }).map((_, index) => (
                   <div key={index}>
-                    <Skeleton className="aspect-[4/5] w-full rounded-[1.4rem]" />
+                    <Skeleton className="aspect-[3/4] w-full rounded-brand" />
                     <Skeleton className="mt-3 h-3 w-20" />
                     <Skeleton className="mt-2 h-4 w-4/5" />
                     <Skeleton className="mt-2 h-4 w-1/3" />
@@ -460,19 +440,7 @@ function ShopContent() {
               />
             ) : (
               <>
-                <ProductGrid products={result.products} className="lg:grid-cols-3 xl:grid-cols-4" />
-                <div className="mt-12 flex flex-col items-center justify-center gap-3 rounded-[1.6rem] border border-dashed border-border bg-card/50 px-6 py-8 text-center">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sunshine/20 text-sunshine">
-                    <Sparkles className="h-5 w-5" />
-                  </span>
-                  <p className="font-display text-xl font-extrabold text-fg">Can’t decide? Start with a best seller.</p>
-                  <p className="max-w-md text-sm text-muted">Parent-loved picks that keep little ones comfy all day long.</p>
-                  <Button asChild variant="outline" size="sm" className="mt-1">
-                    <Link href="/shop?sort=best_selling">
-                      <Star className="h-4 w-4" /> See best sellers
-                    </Link>
-                  </Button>
-                </div>
+                <ProductGrid products={result.products} className="lg:grid-cols-3" />
               </>
             )}
           </div>
@@ -484,8 +452,8 @@ function ShopContent() {
         <SheetContent side="left" className="w-[88vw] max-w-sm p-0">
           <DialogTitle className="sr-only">Filter products</DialogTitle>
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
-            <p className="flex items-center gap-2 font-display text-xl font-extrabold text-fg">
-              <Filter className="h-5 w-5 text-plum" /> Filter styles
+            <p className="flex items-center gap-2 font-display text-xl font-medium text-fg">
+              <Filter className="h-5 w-5 text-link" /> Filter styles
             </p>
             <button
               type="button"
@@ -518,7 +486,7 @@ export default function ShopPage() {
           <Skeleton className="h-12 w-64" />
           <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <Skeleton key={i} className="aspect-[4/5] w-full rounded-[1.4rem]" />
+              <Skeleton key={i} className="aspect-[3/4] w-full rounded-brand" />
             ))}
           </div>
         </div>

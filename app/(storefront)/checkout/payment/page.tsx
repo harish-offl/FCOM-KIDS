@@ -441,8 +441,8 @@ export default function CheckoutPaymentPage() {
         <CheckoutProgress current={2} />
         <Skeleton className="h-10 w-56" />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
-          <Skeleton className="h-[520px] w-full rounded-[1.8rem]" />
-          <Skeleton className="h-96 w-full rounded-[1.8rem]" />
+          <Skeleton className="h-[520px] w-full rounded-brand" />
+          <Skeleton className="h-96 w-full rounded-brand" />
         </div>
       </div>
     );
@@ -504,8 +504,8 @@ export default function CheckoutPaymentPage() {
         <span className="text-fg">Payment</span>
       </nav>
       <div className="mt-4">
-        <p className="eyebrow text-plum">Step 3 of 4</p>
-        <h1 className="mt-1.5 font-display text-5xl font-extrabold leading-[0.92] tracking-tight text-fg sm:text-6xl">Payment.</h1>
+        <p className="eyebrow text-link">Step 3 of 4</p>
+        <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Payment.</h1>
         <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">
           Pay securely via UPI, card or cash on delivery. UPI payments are verified by our team before dispatch.
         </p>
@@ -513,22 +513,22 @@ export default function CheckoutPaymentPage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-10">
         <div className="space-y-6">
-          <section className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7">
+          <section className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-plum font-display text-sm font-extrabold text-cream">3</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-plum font-display text-sm font-medium text-cream">3</span>
               <div>
-                <h2 className="font-display text-2xl font-extrabold text-fg">Choose payment method</h2>
+                <h2 className="font-display text-2xl font-medium text-fg">Choose payment method</h2>
                 <p className="text-xs text-muted">All payment details are verified securely.</p>
               </div>
             </div>
 
             {!paymentConfig ? (
               <div className="mt-6 space-y-3">
-                <Skeleton className="h-20 w-full rounded-2xl" />
-                <Skeleton className="h-20 w-full rounded-2xl" />
+                <Skeleton className="h-20 w-full rounded-brand" />
+                <Skeleton className="h-20 w-full rounded-brand" />
               </div>
             ) : !anyMethodAvailable ? (
-              <div className="mt-6 rounded-2xl border border-crimson/30 bg-crimson/8 p-4 text-sm font-semibold text-crimson">
+              <div className="mt-6 rounded-brand border border-crimson/30 bg-crimson/8 p-4 text-sm font-semibold text-crimson">
                 No payment methods are currently available. Please contact the store for assistance.
               </div>
             ) : (
@@ -572,7 +572,7 @@ export default function CheckoutPaymentPage() {
                         onClick={() => chooseMethod(option.value)}
                         aria-pressed={active}
                         className={cn(
-                          "flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition",
+                          "flex w-full items-start gap-3.5 rounded-brand border p-4 text-left transition",
                           active ? "border-plum bg-plum/8 shadow-sm" : "border-border bg-bg hover:border-plum/50",
                           disabled && "cursor-not-allowed opacity-50 hover:border-border",
                         )}
@@ -582,7 +582,7 @@ export default function CheckoutPaymentPage() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-center gap-2">
-                            <span className="font-display text-base font-extrabold text-fg">{option.title}</span>
+                            <span className="font-display text-base font-medium text-fg">{option.title}</span>
                             {option.value === "upi" && !disabled ? <Badge variant="success">Recommended</Badge> : null}
                             {option.value === "razorpay" && !disabled ? <Badge variant="success">Instant</Badge> : null}
                             {option.value === "cod" && !disabled ? <Badge variant="outline">Pay at door</Badge> : null}
@@ -595,7 +595,7 @@ export default function CheckoutPaymentPage() {
                       </button>
 
                       {active && option.value === "upi" && (
-                        <div className="mt-3 space-y-5 rounded-2xl border border-dashed border-plum/40 bg-plum/5 p-4">
+                        <div className="mt-3 space-y-5 rounded-brand border border-dashed border-plum/40 bg-plum/5 p-4">
                           <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-start">
                             <div className="mx-auto flex flex-col items-center gap-2 sm:mx-0">
                               {qrDataUrl ? (
@@ -619,17 +619,17 @@ export default function CheckoutPaymentPage() {
                               ) : (
                                 <Skeleton className="h-44 w-44 rounded-xl" />
                               )}
-                              <span className="text-[10px] font-bold uppercase tracking-wide text-muted">
+                              <span className="text-xs font-semibold text-muted">
                                 Scan with any UPI app
                               </span>
                             </div>
                             <div className="min-w-0">
                               <div className="rounded-xl bg-bg p-3.5">
-                                <p className="text-xs font-bold uppercase tracking-wider text-muted">Amount to pay</p>
-                                <p className="mt-1 font-display text-3xl font-extrabold text-fg">{formatINR(total)}</p>
-                                <p className="mt-2 text-xs font-bold uppercase tracking-wider text-muted">Pay to UPI ID</p>
+                                <p className="text-xs font-semibold text-muted">Amount to pay</p>
+                                <p className="mt-1 font-display text-3xl font-medium text-fg">{formatINR(total)}</p>
+                                <p className="mt-2 text-xs font-semibold text-muted">Pay to UPI ID</p>
                                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                                  <span className="break-all font-display text-lg font-extrabold text-fg">{paymentConfig.upiId}</span>
+                                  <span className="break-all font-display text-lg font-medium text-fg">{paymentConfig.upiId}</span>
                                   <Button
                                     type="button"
                                     size="sm"
@@ -655,7 +655,7 @@ export default function CheckoutPaymentPage() {
                               {upiUri ? (
                                 <a
                                   href={upiUri}
-                                  className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-plum/40 bg-card px-4 text-xs font-bold text-plum transition hover:bg-plum/10"
+                                  className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-plum/40 bg-card px-4 text-xs font-semibold text-link transition hover:bg-plum/10"
                                 >
                                   <Smartphone className="h-4 w-4" /> Open in UPI app
                                 </a>
@@ -667,7 +667,7 @@ export default function CheckoutPaymentPage() {
                           </div>
 
                           <div>
-                            <label htmlFor="upiReference" className="text-xs font-bold uppercase tracking-wider text-muted">
+                            <label htmlFor="upiReference" className="text-xs font-semibold text-muted">
                               UPI transaction / UTR reference *
                             </label>
                             <Input
@@ -685,31 +685,31 @@ export default function CheckoutPaymentPage() {
                             {upiError ? (
                               <p className="mt-1 text-xs font-semibold text-crimson">{upiError}</p>
                             ) : (
-                              <p className="mt-1.5 text-[11px] text-muted">
-                                You’ll find this in your UPI app’s payment details after paying. Each reference can only be submitted once.
+                              <p className="mt-1.5 text-xs text-muted">
+                                You’ll find this in your UPI app’s payment details after paying. Reused references are flagged for manual review.
                               </p>
                             )}
                           </div>
 
                           <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-muted">
+                            <span className="text-xs font-semibold text-muted">
                               Payment screenshot * (under 5 MB)
                             </span>
                             <label
                               htmlFor="proof"
-                              className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-bg px-4 py-5 text-center transition hover:border-plum"
+                              className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-brand border border-dashed border-border bg-bg px-4 py-5 text-center transition hover:border-plum"
                             >
                               {proofPreview ? (
                                 <img src={proofPreview} alt="Payment proof preview" className="max-h-36 rounded-xl object-contain" />
                               ) : proofFile ? (
-                                <FileText className="h-8 w-8 text-plum" />
+                                <FileText className="h-8 w-8 text-link" />
                               ) : (
                                 <UploadCloud className="h-7 w-7 text-muted" />
                               )}
                               <span className="text-xs font-semibold text-fg">
                                 {proofFile ? proofFile.name : "Tap to upload payment screenshot"}
                               </span>
-                              <span className="text-[11px] text-muted">JPG, PNG or PDF · Max 5 MB</span>
+                              <span className="text-xs text-muted">JPG, PNG or PDF · Max 5 MB</span>
                               <input
                                 id="proof"
                                 type="file"
@@ -722,12 +722,12 @@ export default function CheckoutPaymentPage() {
                               <button
                                 type="button"
                                 onClick={() => setProofFile(null)}
-                                className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-crimson hover:underline"
+                                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-crimson hover:underline"
                               >
                                 <Trash2 className="h-3.5 w-3.5" /> Remove file
                               </button>
                             ) : null}
-                            <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                            <p className="mt-2 text-xs leading-relaxed text-muted">
                               Your order stays pending until our team verifies the payment against our account.
                             </p>
                           </div>
@@ -735,13 +735,13 @@ export default function CheckoutPaymentPage() {
                       )}
 
                       {active && option.value === "cod" && (
-                        <div className="mt-3 rounded-2xl bg-bg p-3.5 text-xs leading-relaxed text-muted">
+                        <div className="mt-3 rounded-brand bg-bg p-3.5 text-xs leading-relaxed text-muted">
                           {paymentConfig.codInstructions || "Pay in cash when your order is delivered."}
                         </div>
                       )}
 
                       {active && option.value === "razorpay" && (
-                        <div className="mt-3 rounded-2xl bg-bg p-3.5 text-xs leading-relaxed text-muted">
+                        <div className="mt-3 rounded-brand bg-bg p-3.5 text-xs leading-relaxed text-muted">
                           {paymentConfig.razorpayInstructions ||
                             "Razorpay’s secure checkout will open after you place the order. Payments are verified automatically on our server."}
                         </div>
@@ -752,13 +752,13 @@ export default function CheckoutPaymentPage() {
               </div>
             )}
 
-            <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-border bg-bg p-3.5">
+            <div className="mt-6 flex items-start gap-2.5 rounded-brand border border-border bg-bg p-3.5">
               <Checkbox id="acceptTerms" checked={acceptTerms} onCheckedChange={(checked) => setAcceptTerms(checked === true)} />
               <label htmlFor="acceptTerms" className="cursor-pointer text-xs leading-relaxed text-muted">
                 I agree to the{" "}
-                <Link href="/terms" target="_blank" className="font-bold text-plum underline">Terms of Service</Link>,{" "}
-                <Link href="/privacy" target="_blank" className="font-bold text-plum underline">Privacy Policy</Link> and{" "}
-                <Link href="/returns" target="_blank" className="font-bold text-plum underline">Returns Policy</Link>.
+                <Link href="/terms" target="_blank" className="font-semibold text-link underline">Terms of Service</Link>,{" "}
+                <Link href="/privacy" target="_blank" className="font-semibold text-link underline">Privacy Policy</Link> and{" "}
+                <Link href="/returns" target="_blank" className="font-semibold text-link underline">Returns Policy</Link>.
               </label>
             </div>
           </section>
@@ -768,9 +768,9 @@ export default function CheckoutPaymentPage() {
           </Button>
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-soft sm:p-6">
-            <h2 className="font-display text-2xl font-extrabold text-fg">Order summary</h2>
+        <aside className="lg:sticky lg:top-36 lg:self-start">
+          <div className="rounded-brand border border-border bg-card p-5 shadow-soft sm:p-6">
+            <h2 className="font-display text-2xl font-medium text-fg">Order summary</h2>
 
             {!quote ? (
               <div className="mt-4 space-y-3">
@@ -782,7 +782,7 @@ export default function CheckoutPaymentPage() {
               <>
                 {details ? (
                   <div className="mt-4 rounded-xl bg-bg p-3.5 text-xs">
-                    <p className="font-bold text-fg">{details.customerName}</p>
+                    <p className="font-semibold text-fg">{details.customerName}</p>
                     <p className="mt-1 text-muted">
                       {details.line1}
                       {details.line2 ? `, ${details.line2}` : ""}, {details.city}, {details.state} — {details.pincode}
@@ -796,17 +796,17 @@ export default function CheckoutPaymentPage() {
                     <li key={line.variantId} className="flex gap-3">
                       <div className="relative h-16 w-13 shrink-0 overflow-hidden rounded-xl bg-fg/5" style={{ width: 52 }}>
                         {line.image ? <img src={line.image} alt={line.name} className="h-full w-full object-cover" /> : null}
-                        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-fg px-1 text-[10px] font-bold text-bg">{line.quantity}</span>
+                        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-fg px-1 text-xs font-semibold text-bg">{line.quantity}</span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-xs font-bold leading-snug text-fg">{line.name}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">Size {line.size} · {line.colour}</p>
+                        <p className="line-clamp-2 text-xs font-semibold leading-snug text-fg">{line.name}</p>
+                        <p className="mt-0.5 text-xs text-muted">Size {line.size} · {line.colour}</p>
                       </div>
-                      <span className="shrink-0 text-xs font-bold text-fg">{formatINR(line.lineTotal)}</span>
+                      <span className="shrink-0 text-xs font-semibold text-fg">{formatINR(line.lineTotal)}</span>
                     </li>
                   ))}
                   {quote.unavailable.map((item) => (
-                    <li key={item.variantId} className="rounded-xl border border-crimson/30 bg-crimson/8 p-2.5 text-[11px] font-semibold text-crimson">
+                    <li key={item.variantId} className="rounded-xl border border-crimson/30 bg-crimson/8 p-2.5 text-xs font-semibold text-crimson">
                       {item.reason}
                     </li>
                   ))}
@@ -828,8 +828,8 @@ export default function CheckoutPaymentPage() {
                     <dd className="font-semibold text-fg">{quote.shippingCharge === 0 ? <span className="text-emerald-700">Free</span> : formatINR(quote.shippingCharge)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between border-t border-border pt-3">
-                    <dt className="font-display text-lg font-extrabold text-fg">Total</dt>
-                    <dd className="font-display text-2xl font-extrabold text-fg">{formatINR(quote.total)}</dd>
+                    <dt className="font-display text-lg font-medium text-fg">Total</dt>
+                    <dd className="font-display text-2xl font-medium text-fg">{formatINR(quote.total)}</dd>
                   </div>
                 </dl>
 
@@ -853,13 +853,13 @@ export default function CheckoutPaymentPage() {
                   {submitting ? "Processing…" : submitLabel}
                   {!submitting && <ArrowRight className="h-4 w-4" />}
                 </Button>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-muted">
-                  <Lock className="h-3.5 w-3.5 text-plum" /> Secure checkout · Verified totals
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted">
+                  <Lock className="h-3.5 w-3.5 text-link" /> Secure checkout · Verified totals
                 </p>
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-[10px] font-bold uppercase tracking-wide text-muted">
-                  <span className="flex items-center justify-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-plum" /> Secure</span>
-                  <span className="flex items-center justify-center gap-1"><Truck className="h-3.5 w-3.5 text-plum" /> Fast dispatch</span>
-                  <span className="flex items-center justify-center gap-1"><Check className="h-3.5 w-3.5 text-plum" /> Easy returns</span>
+                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-xs font-semibold text-muted">
+                  <span className="flex items-center justify-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-link" /> Secure</span>
+                  <span className="flex items-center justify-center gap-1"><Truck className="h-3.5 w-3.5 text-link" /> Fast dispatch</span>
+                  <span className="flex items-center justify-center gap-1"><Check className="h-3.5 w-3.5 text-link" /> Easy returns</span>
                 </div>
               </>
             )}

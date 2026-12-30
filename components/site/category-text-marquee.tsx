@@ -13,7 +13,7 @@ function CategoryLinks({ categories, row, copy }: { categories: CategoryLink[]; 
       key={`${copy}-${category._id}`}
       href={`/shop?category=${category.slug}`}
       className={`group inline-flex shrink-0 items-center gap-3 px-5 font-display text-4xl font-extrabold uppercase tracking-tight transition sm:text-5xl lg:text-6xl ${
-        row === 0 ? "text-fg hover:text-plum" : "text-plum/45 hover:text-plum"
+        row === 0 ? "text-fg hover:text-link" : "text-plum/45 hover:text-link"
       } hover:scale-[1.03]`}
     >
       <span>{category.name}</span>
@@ -36,7 +36,7 @@ export function CategoryTextMarquee({ categories }: { categories: CategoryLink[]
 
   return (
     <section className="overflow-hidden border-y border-border bg-card/60 py-7 sm:py-9" aria-label="Scroll through shop categories">
-      <p className="container-page eyebrow pb-3 text-plum">Scroll through their favourite categories</p>
+      <p className="container-page eyebrow pb-3 text-link">Scroll through their favourite categories</p>
       {reduce ? (
         <div className="space-y-1">
           {row(0)}

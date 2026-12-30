@@ -16,9 +16,9 @@ export function CheckoutProgress({ current }: { current: 0 | 1 | 2 | 3 }) {
               <span className="flex items-center gap-1.5 sm:gap-2">
                 <span
                   className={cn(
-                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-extrabold transition",
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition",
                     done && "border-plum bg-plum text-cream",
-                    active && "border-plum bg-plum/10 text-plum",
+                    active && "border-plum bg-plum/10 text-link",
                     !done && !active && "border-border bg-card text-muted",
                   )}
                 >
@@ -26,7 +26,7 @@ export function CheckoutProgress({ current }: { current: 0 | 1 | 2 | 3 }) {
                 </span>
                 <span
                   className={cn(
-                    "text-[11px] font-bold uppercase tracking-wide sm:text-xs",
+                    "text-xs font-semibold sm:text-xs",
                     active ? "text-fg" : "text-muted",
                   )}
                 >

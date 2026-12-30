@@ -171,11 +171,11 @@ export const updateSiteSettings = mutation({
           announcementTickerSpeed: "slow",
           announcementTickerDirection: "left",
           colors: {
-            cream: "#F7EEDD",
-            espresso: "#291D1D",
-            plum: "#8E2676",
-            sunshine: "#F3B01C",
-            crimson: "#EE342F",
+            cream: "#FFFFFF",
+            espresso: "#0B0F14",
+            plum: "#1B97EA",
+            sunshine: "#D4F34F",
+            crimson: "#FF6B6B",
           },
         },
       });
@@ -200,11 +200,11 @@ const defaultCustomisation = {
   announcementTickerSpeed: "slow" as const,
   announcementTickerDirection: "left" as const,
   colors: {
-    cream: "#F7EEDD",
-    espresso: "#291D1D",
-    plum: "#8E2676",
-    sunshine: "#F3B01C",
-    crimson: "#EE342F",
+    cream: "#FFFFFF",
+    espresso: "#0B0F14",
+    plum: "#1B97EA",
+    sunshine: "#D4F34F",
+    crimson: "#FF6B6B",
   },
 };
 
@@ -227,7 +227,7 @@ export const updateCustomisation = mutation({
     const input = args.input;
     for (const [key, value] of Object.entries(input.colors)) {
       if (!/^#[0-9a-fA-F]{6}$/.test(value)) {
-        throw new Error(`Colour "${key}" must be a valid hex colour like #291D1D.`);
+        throw new Error(`Colour "${key}" must be a valid hex colour like #0B0F14.`);
       }
     }
     const existing = await ctx.db

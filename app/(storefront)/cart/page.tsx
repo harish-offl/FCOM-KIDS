@@ -96,10 +96,10 @@ export default function CartPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
           <div className="space-y-4">
             {Array.from({ length: 2 }).map((_, i) => (
-              <Skeleton key={i} className="h-32 w-full rounded-2xl" />
+              <Skeleton key={i} className="h-32 w-full rounded-brand" />
             ))}
           </div>
-          <Skeleton className="h-72 w-full rounded-2xl" />
+          <Skeleton className="h-72 w-full rounded-brand" />
         </div>
       </div>
     );
@@ -135,10 +135,10 @@ export default function CartPage() {
         </nav>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="eyebrow text-plum">Almost there</p>
-            <h1 className="mt-1.5 font-display text-5xl font-extrabold leading-[0.92] tracking-tight text-fg sm:text-6xl">Your shopping bag</h1>
+            <p className="eyebrow text-link">Almost there</p>
+            <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Your shopping bag</h1>
           </div>
-          <button type="button" onClick={() => { clearCart(); setAppliedCoupon(""); toast.info("Shopping bag cleared"); }} className="text-xs font-bold text-muted underline-offset-2 hover:text-crimson hover:underline">
+          <button type="button" onClick={() => { clearCart(); setAppliedCoupon(""); toast.info("Shopping bag cleared"); }} className="text-xs font-semibold text-muted underline-offset-2 hover:text-crimson hover:underline">
             Clear bag
           </button>
         </div>
@@ -146,29 +146,29 @@ export default function CartPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.45fr_0.55fr] lg:gap-10">
           <div>
             {threshold > 0 && (
-              <div className="mb-5 rounded-2xl border border-border bg-card p-4">
+              <div className="mb-5 rounded-brand border border-border bg-card p-4">
                 <p className="flex items-center gap-2 text-sm font-semibold text-fg">
-                  <Truck className="h-4 w-4 text-plum" />
+                  <Truck className="h-4 w-4 text-link" />
                   {remaining > 0 ? (
-                    <>You’re <span className="font-extrabold text-plum">{formatINR(remaining)}</span> away from free shipping.</>
+                    <>You’re <span className="font-semibold text-link">{formatINR(remaining)}</span> away from free shipping.</>
                   ) : (
                     <>Yay! You’ve unlocked free shipping on this order.</>
                   )}
                 </p>
                 <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-fg/10">
-                  <div className="h-full rounded-full bg-gradient-to-r from-plum via-crimson to-sunshine transition-all duration-500" style={{ width: `${progress}%` }} />
+                  <div className="h-full rounded-full bg-plum transition-all duration-500" style={{ width: `${progress}%` }} />
                 </div>
               </div>
             )}
 
             {quote?.unavailable && quote.unavailable.length > 0 ? (
-              <div className="mb-5 rounded-2xl border border-crimson/30 bg-crimson/8 p-4">
-                <p className="text-sm font-bold text-crimson">Some items in your bag are no longer available</p>
+              <div className="mb-5 rounded-brand border border-crimson/30 bg-crimson/8 p-4">
+                <p className="text-sm font-semibold text-crimson">Some items in your bag are no longer available</p>
                 <ul className="mt-2 space-y-2">
                   {quote.unavailable.map((item) => (
                     <li key={item.variantId} className="flex flex-wrap items-center justify-between gap-2 text-xs text-fg">
                       <span>{item.reason}</span>
-                      <button type="button" onClick={() => removeItem(item.variantId)} className="font-bold text-crimson underline">
+                      <button type="button" onClick={() => removeItem(item.variantId)} className="font-semibold text-crimson underline">
                         Remove item
                       </button>
                     </li>
@@ -186,21 +186,21 @@ export default function CartPage() {
                 const limit = Math.min(10, line?.available ?? item.maxQuantity ?? 10);
                 const overStock = line && !line.inStock;
                 return (
-                  <li key={item.variantId} className="rounded-[1.6rem] border border-border bg-card p-4 shadow-sm sm:p-5">
+                  <li key={item.variantId} className="rounded-brand border border-border bg-card p-4 shadow-sm sm:p-5">
                     <div className="flex gap-4">
-                      <Link href={`/product/${item.slug}`} className="h-32 w-24 shrink-0 overflow-hidden rounded-2xl bg-fg/5 sm:h-36 sm:w-28">
+                      <Link href={`/product/${item.slug}`} className="h-32 w-24 shrink-0 overflow-hidden rounded-brand bg-fg/5 sm:h-36 sm:w-28">
                         {item.image ? <img src={item.image} alt={item.productName} className="h-full w-full object-cover" /> : null}
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <Link href={`/product/${item.slug}`} className="font-display text-lg font-bold leading-snug text-fg hover:text-plum sm:text-xl">
+                            <Link href={`/product/${item.slug}`} className="font-display text-lg font-medium leading-snug text-fg hover:text-link sm:text-xl">
                               {item.productName}
                             </Link>
                             <p className="mt-1 text-sm text-muted">
                               Size {item.size} · {item.colour}
                             </p>
-                            {line ? <p className="mt-1 text-[11px] font-semibold text-muted">SKU {line.sku}</p> : null}
+                            {line ? <p className="mt-1 text-xs font-semibold text-muted">SKU {line.sku}</p> : null}
                           </div>
                           <button
                             type="button"
@@ -213,7 +213,7 @@ export default function CartPage() {
                         </div>
 
                         {overStock ? (
-                          <p className="mt-2 inline-flex w-fit items-center gap-1 rounded-full bg-crimson/10 px-2.5 py-1 text-xs font-bold text-crimson">
+                          <p className="mt-2 inline-flex w-fit items-center gap-1 rounded-full bg-crimson/10 px-2.5 py-1 text-xs font-semibold text-crimson">
                             Only {line?.available ?? 0} left — please reduce quantity
                           </p>
                         ) : line && line.available <= (line.lowStockThreshold || 5) ? (
@@ -231,7 +231,7 @@ export default function CartPage() {
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="min-w-8 text-center text-sm font-extrabold">{item.quantity}</span>
+                            <span className="min-w-8 text-center text-sm font-semibold">{item.quantity}</span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
@@ -243,11 +243,11 @@ export default function CartPage() {
                             </button>
                           </div>
                           <div className="text-right">
-                            <p className="font-display text-xl font-extrabold text-fg">{formatINR(unitPrice * item.quantity)}</p>
+                            <p className="font-display text-xl font-medium text-fg">{formatINR(unitPrice * item.quantity)}</p>
                             {line && line.mrp > unitPrice ? (
                               <p className="text-xs text-muted">
                                 <span className="line-through">{formatINR(line.mrp * item.quantity)}</span>{" "}
-                                <span className="font-bold text-crimson">Save {formatINR((line.mrp - unitPrice) * item.quantity)}</span>
+                                <span className="font-semibold text-crimson">Save {formatINR((line.mrp - unitPrice) * item.quantity)}</span>
                               </p>
                             ) : null}
                           </div>
@@ -265,9 +265,9 @@ export default function CartPage() {
           </div>
 
           {/* Summary */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-soft sm:p-6">
-              <h2 className="font-display text-2xl font-extrabold text-fg">Order summary</h2>
+          <aside className="lg:sticky lg:top-36 lg:self-start">
+            <div className="rounded-brand border border-border bg-card p-5 shadow-soft sm:p-6">
+              <h2 className="font-display text-2xl font-medium text-fg">Order summary</h2>
 
               {!quote ? (
                 <div className="mt-4 space-y-3">
@@ -280,7 +280,7 @@ export default function CartPage() {
                   <div className="mt-4">
                     {appliedCoupon && quote.couponCode ? (
                       <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-600/30 bg-emerald-600/10 px-3 py-2.5">
-                        <span className="flex items-center gap-2 text-xs font-bold text-emerald-700">
+                        <span className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
                           <Tag className="h-3.5 w-3.5" /> {quote.couponCode} applied
                         </span>
                         <button
@@ -307,7 +307,7 @@ export default function CartPage() {
                           </Button>
                         </div>
                         {quote.couponError ? <p className="mt-1.5 text-xs font-semibold text-crimson">{quote.couponError}</p> : null}
-                        {!appliedCoupon ? <p className="mt-1.5 text-xs text-muted">Try <button type="button" className="font-bold text-plum underline" onClick={() => { setAppliedCoupon("WELCOME10"); setCouponInput("WELCOME10"); }}>WELCOME10</button> for 10% off.</p> : null}
+                        {!appliedCoupon ? <p className="mt-1.5 text-xs text-muted">Try <button type="button" className="font-semibold text-link underline" onClick={() => { setAppliedCoupon("WELCOME10"); setCouponInput("WELCOME10"); }}>WELCOME10</button> for 10% off.</p> : null}
                       </form>
                     )}
                   </div>
@@ -328,8 +328,8 @@ export default function CartPage() {
                       <dd className="font-semibold text-fg">{quote.shippingCharge === 0 ? <span className="text-emerald-700">Free</span> : formatINR(quote.shippingCharge)}</dd>
                     </div>
                     <div className="flex items-baseline justify-between border-t border-border pt-3.5">
-                      <dt className="font-display text-lg font-extrabold text-fg">Total</dt>
-                      <dd className="font-display text-2xl font-extrabold text-fg">{formatINR(quote.total)}</dd>
+                      <dt className="font-display text-lg font-medium text-fg">Total</dt>
+                      <dd className="font-display text-2xl font-medium text-fg">{formatINR(quote.total)}</dd>
                     </div>
                   </dl>
 
@@ -348,8 +348,8 @@ export default function CartPage() {
                       </Link>
                     )}
                   </Button>
-                  <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-muted">
-                    <ShieldCheck className="h-3.5 w-3.5 text-plum" /> Secure checkout · UPI, Cards, COD
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted">
+                    <ShieldCheck className="h-3.5 w-3.5 text-link" /> Secure checkout · UPI, Cards, COD
                   </p>
                 </>
               )}

@@ -20,8 +20,8 @@ export function CartDrawer() {
         <DialogTitle className="sr-only">Shopping bag</DialogTitle>
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <p className="eyebrow text-plum">Your bag</p>
-            <h2 className="font-display text-2xl font-extrabold text-fg">
+            <p className="eyebrow text-link">Your bag</p>
+            <h2 className="font-display text-2xl font-medium text-fg">
               {count > 0 ? `${count} ${count === 1 ? "item" : "items"}` : "Shopping bag"}
             </h2>
           </div>
@@ -40,14 +40,14 @@ export function CartDrawer() {
             <p className="text-xs font-semibold text-fg">
               {remaining > 0 ? (
                 <>
-                  Add <span className="text-plum">{formatINR(remaining)}</span> more for free shipping
+                  Add <span className="text-link">{formatINR(remaining)}</span> more for free shipping
                 </>
               ) : (
                 <span className="text-emerald-700">You’ve unlocked free shipping!</span>
               )}
             </p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-fg/10">
-              <div className="h-full rounded-full bg-gradient-to-r from-plum to-sunshine transition-all duration-500" style={{ width: `${progress}%` }} />
+              <div className="h-full rounded-full bg-plum transition-all duration-500" style={{ width: `${progress}%` }} />
             </div>
           </div>
         )}
@@ -55,10 +55,10 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
             <div className="flex h-full min-h-[320px] flex-col items-center justify-center text-center">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-plum/10 text-plum">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-plum/10 text-link">
                 <ShoppingBag className="h-7 w-7" />
               </div>
-              <h3 className="font-display text-xl font-bold text-fg">Your bag is feeling light</h3>
+              <h3 className="font-display text-xl font-medium text-fg">Your bag is feeling light</h3>
               <p className="mt-1.5 max-w-xs text-sm text-muted">
                 Let’s fix that with something comfy, colourful and made for play.
               </p>
@@ -69,7 +69,7 @@ export function CartDrawer() {
           ) : (
             <ul className="space-y-4">
               {items.map((item) => (
-                <li key={item.variantId} className="flex gap-3.5 rounded-2xl border border-border bg-card p-3">
+                <li key={item.variantId} className="flex gap-3.5 rounded-brand border border-border bg-card p-3">
                   <Link
                     href={`/product/${item.slug}`}
                     onClick={() => setDrawerOpen(false)}
@@ -84,7 +84,7 @@ export function CartDrawer() {
                       <Link
                         href={`/product/${item.slug}`}
                         onClick={() => setDrawerOpen(false)}
-                        className="line-clamp-2 text-sm font-semibold leading-snug text-fg hover:text-plum"
+                        className="line-clamp-2 text-sm font-semibold leading-snug text-fg hover:text-link"
                       >
                         {item.productName}
                       </Link>
@@ -111,7 +111,7 @@ export function CartDrawer() {
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="min-w-7 text-center text-xs font-bold">{item.quantity}</span>
+                        <span className="min-w-7 text-center text-xs font-semibold">{item.quantity}</span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
@@ -122,7 +122,7 @@ export function CartDrawer() {
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <span className="text-sm font-bold text-fg">{formatINR(item.unitPrice * item.quantity)}</span>
+                      <span className="text-sm font-semibold text-fg">{formatINR(item.unitPrice * item.quantity)}</span>
                     </div>
                   </div>
                 </li>
@@ -135,7 +135,7 @@ export function CartDrawer() {
           <div className="border-t border-border bg-card px-5 py-4">
             <div className="mb-1.5 flex items-center justify-between text-sm">
               <span className="text-muted">Subtotal</span>
-              <span className="font-display text-xl font-extrabold text-fg">{formatINR(subtotal)}</span>
+              <span className="font-display text-xl font-medium text-fg">{formatINR(subtotal)}</span>
             </div>
             <p className="text-xs text-muted">Shipping, coupons and taxes are calculated at checkout.</p>
             <div className="mt-4 grid grid-cols-2 gap-2.5">

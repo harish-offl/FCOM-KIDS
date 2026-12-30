@@ -1,9 +1,9 @@
 const PALETTES: Record<string, { bg: string; ink: string; accent: string; accent2: string; soft: string }> = {
-  cream: { bg: "#F7EEDD", ink: "#291D1D", accent: "#8E2676", accent2: "#F3B01C", soft: "#EADBC4" },
-  plum: { bg: "#8E2676", ink: "#F7EEDD", accent: "#F3B01C", accent2: "#EE342F", soft: "#A63D8D" },
-  sunshine: { bg: "#F3B01C", ink: "#291D1D", accent: "#8E2676", accent2: "#EE342F", soft: "#F7C44D" },
-  crimson: { bg: "#EE342F", ink: "#F7EEDD", accent: "#F3B01C", accent2: "#8E2676", soft: "#F45B56" },
-  espresso: { bg: "#291D1D", ink: "#F7EEDD", accent: "#F3B01C", accent2: "#EE342F", soft: "#3D2D2D" },
+  cream: { bg: "#F2F6FB", ink: "#0B0F14", accent: "#1B97EA", accent2: "#D4F34F", soft: "#DCE8F5" },
+  plum: { bg: "#1B97EA", ink: "#FFFFFF", accent: "#D4F34F", accent2: "#A8E4FF", soft: "#56B8F5" },
+  sunshine: { bg: "#D4F34F", ink: "#0B0F14", accent: "#1B97EA", accent2: "#0B0F14", soft: "#E8FB9A" },
+  crimson: { bg: "#FF6B6B", ink: "#FFFFFF", accent: "#D4F34F", accent2: "#0B0F14", soft: "#FF9A9A" },
+  espresso: { bg: "#0B0F14", ink: "#FFFFFF", accent: "#D4F34F", accent2: "#56B8F5", soft: "#1E293B" },
 };
 
 function esc(value: string) {
@@ -195,7 +195,7 @@ export async function GET(request: Request) {
   const titleLines = lines
     .map(
       (line, i) =>
-        `<text x="64" y="${baseY + i * (titleSize * 0.88)}" font-family="'Bricolage Grotesque', 'Arial Black', Impact, sans-serif" font-weight="800" font-size="${titleSize}" letter-spacing="-3" fill="${palette.ink}">${esc(line)}</text>`,
+        `<text x="64" y="${baseY + i * (titleSize * 0.88)}" font-family="'Outfit', 'Arial Black', Impact, sans-serif" font-weight="800" font-size="${titleSize}" letter-spacing="-3" fill="${palette.ink}">${esc(line)}</text>`,
     )
     .join("");
 
@@ -219,7 +219,7 @@ export async function GET(request: Request) {
   </g>
   <g transform="translate(64 68)">
     <rect x="0" y="0" width="${subtitle.length * 11 + 46}" height="42" rx="21" fill="${palette.ink}" />
-    <text x="23" y="28" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="17" letter-spacing="2" fill="${palette.bg}">${esc(subtitle.toUpperCase())}</text>
+    <text x="23" y="28" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="17" letter-spacing="2" fill="${palette.bg}">${esc(subtitle.toUpperCase())}</text>
   </g>
   <g transform="translate(${isHero ? 560 : 0} ${isHero ? 260 : 120}) scale(${isHero ? 0.72 : 1})">
     ${garment(kind, palette.ink, palette.accent, palette.accent2, palette.soft)}
@@ -227,7 +227,7 @@ export async function GET(request: Request) {
   ${titleLines}
   <g transform="translate(64 ${height - 108})">
     <line x1="0" y1="0" x2="${width - 128}" y2="0" stroke="${palette.ink}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 10" />
-    <text x="0" y="44" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="4" fill="${palette.ink}" opacity="0.82">FCOM KIDS · FASHION COMFORT</text>
+    <text x="0" y="44" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="4" fill="${palette.ink}" opacity="0.82">FCOM KIDS · FASHION COMFORT</text>
     <circle cx="${width - 160}" cy="28" r="22" fill="${palette.accent2}" />
     <path d="M${width - 172} 28 L${width - 164} 36 L${width - 148} 20" fill="none" stroke="${palette.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
   </g>

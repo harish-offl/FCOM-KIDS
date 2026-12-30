@@ -246,8 +246,8 @@ export default function OrderPage() {
     return (
       <div className="container-page py-12">
         <Skeleton className="h-8 w-40" />
-        <Skeleton className="mt-6 h-48 w-full rounded-[2rem]" />
-        <Skeleton className="mt-6 h-80 w-full rounded-[2rem]" />
+        <Skeleton className="mt-6 h-48 w-full rounded-brand" />
+        <Skeleton className="mt-6 h-80 w-full rounded-brand" />
       </div>
     );
   }
@@ -257,16 +257,16 @@ export default function OrderPage() {
   if (needsGate) {
     return (
       <div className="container-page flex min-h-[64vh] items-center justify-center py-14">
-        <div className="w-full max-w-md rounded-[2rem] border border-border bg-card p-7 text-center shadow-soft">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-plum/12 text-plum">
+        <div className="w-full max-w-md rounded-brand border border-border bg-card p-7 text-center shadow-soft">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-plum/12 text-link">
             <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-fg">Find your order</h1>
+          <h1 className="mt-4 font-display text-3xl font-medium text-fg">Find your order</h1>
           <p className="mt-2 text-sm text-muted">
-            Order <span className="font-bold text-fg">#{orderNumber}</span> is protected. Enter the mobile number used at checkout to view its details.
+            Order <span className="font-semibold text-fg">#{orderNumber}</span> is protected. Enter the mobile number used at checkout to view its details.
           </p>
           <div className="mt-6 text-left">
-            <label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-muted">Mobile number</label>
+            <label htmlFor="phone" className="text-xs font-semibold text-muted">Mobile number</label>
             <div className="relative mt-1.5">
               <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted">+91</span>
               <Input
@@ -285,7 +285,7 @@ export default function OrderPage() {
             <Button variant="plum" className="mt-4 w-full" size="lg" onClick={submitPhone}>
               View order <ArrowRight className="h-4 w-4" />
             </Button>
-            <Link href="/track-order" className="mt-3 block text-center text-xs font-semibold text-plum hover:underline">
+            <Link href="/track-order" className="mt-3 block text-center text-xs font-semibold text-link hover:underline">
               Track with order number & phone instead
             </Link>
           </div>
@@ -298,10 +298,10 @@ export default function OrderPage() {
     return (
       <div className="container-page py-12">
         <Skeleton className="h-8 w-40" />
-        <Skeleton className="mt-6 h-48 w-full rounded-[2rem]" />
+        <Skeleton className="mt-6 h-48 w-full rounded-brand" />
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
-          <Skeleton className="h-96 w-full rounded-[2rem]" />
-          <Skeleton className="h-80 w-full rounded-[2rem]" />
+          <Skeleton className="h-96 w-full rounded-brand" />
+          <Skeleton className="h-80 w-full rounded-brand" />
         </div>
       </div>
     );
@@ -322,9 +322,8 @@ export default function OrderPage() {
       {/* Confirmation hero */}
       <section className="relative overflow-hidden border-b border-border bg-card/50">
         <div className={cn("pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full blur-3xl", isCancelled ? "bg-crimson/15" : "bg-emerald-500/15")} />
-        <div className="pointer-events-none absolute -left-10 bottom-0 h-64 w-64 rounded-full bg-sunshine/20 blur-3xl" />
         <div className="container-page relative py-9 sm:py-12">
-          <Link href="/shop" className="inline-flex items-center gap-1.5 text-xs font-bold text-muted hover:text-fg">
+          <Link href="/shop" className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-fg">
             <ArrowLeft className="h-3.5 w-3.5" /> Continue shopping
           </Link>
           <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -333,8 +332,8 @@ export default function OrderPage() {
                 {isCancelled ? <XCircle className="h-7 w-7" /> : <CheckCircle2 className="h-8 w-8" />}
               </div>
               <div>
-                <p className="eyebrow text-plum">Order #{currentOrder.orderNumber}</p>
-                <h1 className="mt-1.5 font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-fg sm:text-5xl">
+                <p className="eyebrow text-link">Order #{currentOrder.orderNumber}</p>
+                <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">
                   {isCancelled
                     ? "This order was cancelled."
                     : isUpiPending
@@ -359,10 +358,10 @@ export default function OrderPage() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold", statusBadgeClass(currentOrder.orderStatus))}>
+              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold", statusBadgeClass(currentOrder.orderStatus))}>
                 {titleCase(currentOrder.orderStatus)}
               </span>
-              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold", statusBadgeClass(currentOrder.paymentStatus))}>
+              <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold", statusBadgeClass(currentOrder.paymentStatus))}>
                 {PAYMENT_STATUS_LABELS[currentOrder.paymentStatus] ?? titleCase(currentOrder.paymentStatus)}
               </span>
             </div>
@@ -374,16 +373,16 @@ export default function OrderPage() {
         <div className="space-y-6">
           {/* Payment action */}
           {isRazorpayPending && (
-            <section className="rounded-[1.8rem] border border-sunshine/50 bg-sunshine/10 p-5 sm:p-6">
+            <section className="rounded-brand border border-sunshine/50 bg-sunshine/10 p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sunshine text-espresso"><CreditCard className="h-5 w-5" /></span>
                   <div>
-                    <h2 className="font-display text-xl font-extrabold text-fg">Complete your Razorpay payment</h2>
+                    <h2 className="font-display text-xl font-medium text-fg">Complete your Razorpay payment</h2>
                     <p className="mt-1 text-xs leading-relaxed text-muted">
                       {paymentConfig?.razorpayInstructions || "UPI, cards, netbanking & wallets are accepted. Your order will be confirmed as soon as payment succeeds."}
                     </p>
-                    <p className="mt-1.5 text-sm font-extrabold text-fg">Amount payable: {formatINR(currentOrder.total)}</p>
+                    <p className="mt-1.5 text-sm font-semibold text-fg">Amount payable: {formatINR(currentOrder.total)}</p>
                   </div>
                 </div>
                 <Button variant="sunshine" size="lg" className="shrink-0" loading={paying || !paymentConfig} disabled={!paymentConfig?.razorpayEnabled || !paymentConfig?.razorpayKeyId || !paymentConfig?.razorpaySecretConfigured} onClick={handlePayNow}>
@@ -394,11 +393,11 @@ export default function OrderPage() {
           )}
 
           {isUpiPending && (
-            <section className="rounded-[1.8rem] border border-plum/30 bg-plum/6 p-5 sm:p-6">
+            <section className="rounded-brand border border-plum/30 bg-plum/6 p-5 sm:p-6">
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-plum text-cream"><Smartphone className="h-5 w-5" /></span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-xl font-extrabold text-fg">UPI payment awaiting verification</h2>
+                  <h2 className="font-display text-xl font-medium text-fg">UPI payment awaiting verification</h2>
                   <p className="mt-1 text-xs leading-relaxed text-muted">
                     {latestTx?.proofUrl
                       ? "We’ve received your payment reference and proof. Our team will verify and confirm your order shortly."
@@ -406,18 +405,18 @@ export default function OrderPage() {
                   </p>
                   <dl className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
                     <div className="rounded-xl bg-bg p-3">
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">Amount</dt>
-                      <dd className="mt-0.5 font-display text-lg font-extrabold text-fg">{formatINR(currentOrder.total)}</dd>
+                      <dt className="text-xs font-semibold text-muted">Amount</dt>
+                      <dd className="mt-0.5 font-display text-lg font-medium text-fg">{formatINR(currentOrder.total)}</dd>
                     </div>
                     <div className="rounded-xl bg-bg p-3">
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">Your UPI reference</dt>
-                      <dd className="mt-0.5 break-all font-mono text-sm font-bold text-fg">{latestTx?.upiReference || "—"}</dd>
+                      <dt className="text-xs font-semibold text-muted">Your UPI reference</dt>
+                      <dd className="mt-0.5 break-all font-mono text-sm font-semibold text-fg">{latestTx?.upiReference || "—"}</dd>
                     </div>
                     {paymentConfig?.upiId ? (
                       <div className="rounded-xl bg-bg p-3 sm:col-span-2">
-                        <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">Store UPI ID</dt>
+                        <dt className="text-xs font-semibold text-muted">Store UPI ID</dt>
                         <dd className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-display text-lg font-extrabold text-fg">{paymentConfig.upiId}</span>
+                          <span className="font-display text-lg font-medium text-fg">{paymentConfig.upiId}</span>
                           <Button
                             type="button"
                             size="sm"
@@ -439,7 +438,7 @@ export default function OrderPage() {
                     ) : null}
                   </dl>
                   {latestTx?.proofUrl ? (
-                    <a href={latestTx.proofUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-plum underline">
+                    <a href={latestTx.proofUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-link underline">
                       View submitted payment proof
                     </a>
                   ) : null}
@@ -449,7 +448,7 @@ export default function OrderPage() {
           )}
 
           {isPaid && (
-            <section className="rounded-[1.8rem] border border-emerald-600/30 bg-emerald-600/8 p-5">
+            <section className="rounded-brand border border-emerald-600/30 bg-emerald-600/8 p-5">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
                 <p className="text-sm font-semibold text-fg">Payment of {formatINR(currentOrder.total)} confirmed via {PAYMENT_METHOD_LABELS[currentOrder.paymentMethod] ?? titleCase(currentOrder.paymentMethod)}. No further payment is needed.</p>
@@ -458,11 +457,11 @@ export default function OrderPage() {
           )}
 
           {isCod && !isCancelled && (
-            <section className="rounded-[1.8rem] border border-border bg-card p-5">
+            <section className="rounded-brand border border-border bg-card p-5">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fg/5 text-fg"><Truck className="h-5 w-5" /></span>
                 <p className="text-sm text-muted">
-                  <span className="font-bold text-fg">Cash on Delivery.</span> Please keep <span className="font-bold text-fg">{formatINR(currentOrder.total)}</span> ready when your order arrives. You can pay by cash or UPI to the delivery partner.
+                  <span className="font-semibold text-fg">Cash on Delivery.</span> Please keep <span className="font-semibold text-fg">{formatINR(currentOrder.total)}</span> ready when your order arrives. You can pay by cash or UPI to the delivery partner.
                 </p>
               </div>
             </section>
@@ -474,10 +473,10 @@ export default function OrderPage() {
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7"
+              className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7"
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="font-display text-2xl font-extrabold text-fg">Order journey</h2>
+                <h2 className="font-display text-2xl font-medium text-fg">Order journey</h2>
                 <span className="text-xs font-semibold text-muted">Last updated {formatDate(currentOrder.updatedAt)}</span>
               </div>
               <ol className="mt-6 grid gap-0 sm:grid-cols-5">
@@ -521,11 +520,11 @@ export default function OrderPage() {
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ type: "spring", stiffness: 340, damping: 20, delay: reduceMotion ? 0 : index * 0.12 }}
                         className={cn(
-                          "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-extrabold transition-colors",
+                          "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors",
                           step.done
                             ? "border-plum bg-plum text-cream shadow-[0_0_0_4px_rgba(142,38,118,0.12)]"
                             : isCurrent
-                              ? "border-plum bg-card text-plum shadow-[0_0_0_5px_rgba(142,38,118,0.12)]"
+                              ? "border-plum bg-card text-link shadow-[0_0_0_5px_rgba(142,38,118,0.12)]"
                               : "border-border bg-card text-muted",
                         )}
                       >
@@ -574,16 +573,16 @@ export default function OrderPage() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, delay: reduceMotion ? 0 : 0.16 + index * 0.12, ease: "easeOut" }}
                       >
-                        <p className={cn("text-xs font-extrabold uppercase tracking-wide", step.done ? "text-fg" : "text-muted")}>{step.label}</p>
-                        <p className="mt-0.5 text-[11px] leading-snug text-muted">{step.note}</p>
+                        <p className={cn("text-xs font-semibold", step.done ? "text-fg" : "text-muted")}>{step.label}</p>
+                        <p className="mt-0.5 text-xs leading-snug text-muted">{step.note}</p>
                       </motion.div>
                     </li>
                   );
                 })}
               </ol>
               {currentOrder.trackingNumber ? (
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-bg p-4 text-xs">
-                  <span className="flex items-center gap-1.5 font-bold text-fg"><PackageCheck className="h-4 w-4 text-plum" /> {currentOrder.trackingCourier || "Courier"}</span>
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-brand bg-bg p-4 text-xs">
+                  <span className="flex items-center gap-1.5 font-semibold text-fg"><PackageCheck className="h-4 w-4 text-link" /> {currentOrder.trackingCourier || "Courier"}</span>
                   <span className="font-mono font-semibold text-fg">{currentOrder.trackingNumber}</span>
                 </div>
               ) : null}
@@ -591,10 +590,10 @@ export default function OrderPage() {
           )}
 
           {/* Items */}
-          <section className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7">
+          <section className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7">
             <div className="flex items-center gap-2.5">
-              <ShoppingBag className="h-5 w-5 text-plum" />
-              <h2 className="font-display text-2xl font-extrabold text-fg">Items in this order</h2>
+              <ShoppingBag className="h-5 w-5 text-link" />
+              <h2 className="font-display text-2xl font-medium text-fg">Items in this order</h2>
             </div>
             <ul className="mt-5 divide-y divide-border">
               {items.map((item) => (
@@ -603,11 +602,11 @@ export default function OrderPage() {
                     {item.image ? <img src={item.image} alt={item.name} className="h-full w-full object-cover" /> : null}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-base font-extrabold leading-snug text-fg">{item.name}</p>
+                    <p className="font-display text-base font-medium leading-snug text-fg">{item.name}</p>
                     <p className="mt-1 text-xs text-muted">Size {item.size} · {item.colour} · Qty {item.quantity}</p>
                     <p className="mt-1 text-xs text-muted">{formatINR(item.unitPrice)} each</p>
                   </div>
-                  <span className="shrink-0 font-display text-base font-extrabold text-fg">{formatINR(item.lineTotal)}</span>
+                  <span className="shrink-0 font-display text-base font-medium text-fg">{formatINR(item.lineTotal)}</span>
                 </li>
               ))}
             </ul>
@@ -615,19 +614,19 @@ export default function OrderPage() {
 
           {/* Payment history */}
           {detail.verifications.length > 0 ? (
-            <section className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7">
+            <section className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7">
               <div className="flex items-center gap-2.5">
-                <ReceiptText className="h-5 w-5 text-plum" />
-                <h2 className="font-display text-2xl font-extrabold text-fg">Payment activity</h2>
+                <ReceiptText className="h-5 w-5 text-link" />
+                <h2 className="font-display text-2xl font-medium text-fg">Payment activity</h2>
               </div>
               <ol className="mt-5 space-y-4">
                 {detail.verifications.map((entry) => (
                   <li key={entry._id} className="flex gap-3">
-                    <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-plum/10 text-plum"><Clock className="h-3.5 w-3.5" /></span>
+                    <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-plum/10 text-link"><Clock className="h-3.5 w-3.5" /></span>
                     <div>
-                      <p className="text-xs font-bold text-fg">{titleCase(entry.action)}</p>
+                      <p className="text-xs font-semibold text-fg">{titleCase(entry.action)}</p>
                       {entry.note ? <p className="mt-0.5 text-xs text-muted">{entry.note}</p> : null}
-                      <p className="mt-0.5 text-[11px] text-muted">{formatDate(entry.createdAt)}</p>
+                      <p className="mt-0.5 text-xs text-muted">{formatDate(entry.createdAt)}</p>
                     </div>
                   </li>
                 ))}
@@ -637,9 +636,9 @@ export default function OrderPage() {
         </div>
 
         {/* Sidebar */}
-        <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-soft sm:p-6">
-            <h2 className="font-display text-2xl font-extrabold text-fg">Bill summary</h2>
+        <aside className="space-y-5 lg:sticky lg:top-36 lg:self-start">
+          <div className="rounded-brand border border-border bg-card p-5 shadow-soft sm:p-6">
+            <h2 className="font-display text-2xl font-medium text-fg">Bill summary</h2>
             <dl className="mt-4 space-y-2.5 text-sm">
               <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="font-semibold text-fg">{formatINR(currentOrder.subtotal)}</dd></div>
               {currentOrder.discount > 0 ? (
@@ -650,8 +649,8 @@ export default function OrderPage() {
               ) : null}
               <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd className="font-semibold text-fg">{currentOrder.shippingCharge === 0 ? <span className="text-emerald-700">Free</span> : formatINR(currentOrder.shippingCharge)}</dd></div>
               <div className="flex items-baseline justify-between border-t border-border pt-3">
-                <dt className="font-display text-lg font-extrabold text-fg">Total</dt>
-                <dd className="font-display text-2xl font-extrabold text-fg">{formatINR(currentOrder.total)}</dd>
+                <dt className="font-display text-lg font-medium text-fg">Total</dt>
+                <dd className="font-display text-2xl font-medium text-fg">{formatINR(currentOrder.total)}</dd>
               </div>
             </dl>
             <div className="mt-4 space-y-2 border-t border-border pt-4 text-xs">
@@ -661,7 +660,7 @@ export default function OrderPage() {
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-muted">Payment status</span>
-                <span className={cn("rounded-full border px-2 py-0.5 text-[10px] font-bold", statusBadgeClass(currentOrder.paymentStatus))}>{PAYMENT_STATUS_LABELS[currentOrder.paymentStatus] ?? titleCase(currentOrder.paymentStatus)}</span>
+                <span className={cn("rounded-full border px-2 py-0.5 text-xs font-semibold", statusBadgeClass(currentOrder.paymentStatus))}>{PAYMENT_STATUS_LABELS[currentOrder.paymentStatus] ?? titleCase(currentOrder.paymentStatus)}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-muted">Placed on</span>
@@ -670,9 +669,9 @@ export default function OrderPage() {
             </div>
           </div>
 
-          <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-6">
-            <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-fg"><MapPin className="h-4 w-4 text-plum" /> Delivery address</h2>
-            <p className="mt-3 text-sm font-bold text-fg">{currentOrder.customerName}</p>
+          <div className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-6">
+            <h2 className="flex items-center gap-2 font-display text-xl font-medium text-fg"><MapPin className="h-4 w-4 text-link" /> Delivery address</h2>
+            <p className="mt-3 text-sm font-semibold text-fg">{currentOrder.customerName}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">
               {currentOrder.shippingAddress.line1}
               {currentOrder.shippingAddress.line2 ? <><br />{currentOrder.shippingAddress.line2}</> : null}
@@ -680,18 +679,18 @@ export default function OrderPage() {
               <br />{currentOrder.shippingAddress.city}, {currentOrder.shippingAddress.state} — {currentOrder.shippingAddress.pincode}
             </p>
             <div className="mt-3 space-y-1 border-t border-border pt-3 text-xs text-muted">
-              <p className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-plum" /> +91 {currentOrder.customerPhone}</p>
+              <p className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-link" /> +91 {currentOrder.customerPhone}</p>
               <p>{currentOrder.customerEmail}</p>
             </div>
             {currentOrder.customerNote ? (
               <div className="mt-3 rounded-xl bg-bg p-3 text-xs text-muted">
-                <span className="font-bold text-fg">Note: </span>{currentOrder.customerNote}
+                <span className="font-semibold text-fg">Note: </span>{currentOrder.customerNote}
               </div>
             ) : null}
           </div>
 
-          <div className="rounded-[1.8rem] border border-dashed border-plum/35 bg-plum/5 p-5">
-            <h2 className="flex items-center gap-2 font-display text-lg font-extrabold text-fg"><Headphones className="h-4 w-4 text-plum" /> Need a hand?</h2>
+          <div className="rounded-brand border border-dashed border-plum/35 bg-plum/5 p-5">
+            <h2 className="flex items-center gap-2 font-display text-lg font-medium text-fg"><Headphones className="h-4 w-4 text-link" /> Need a hand?</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">Quote order #{currentOrder.orderNumber} when you reach out and we’ll sort it quickly.</p>
             <div className="mt-3 grid gap-2">
               <Button asChild variant="outline" size="sm"><Link href="/contact">Contact support</Link></Button>

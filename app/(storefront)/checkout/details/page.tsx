@@ -183,8 +183,8 @@ export default function CheckoutDetailsPage() {
         <CheckoutProgress current={1} />
         <Skeleton className="h-10 w-56" />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
-          <Skeleton className="h-[520px] w-full rounded-[1.8rem]" />
-          <Skeleton className="h-96 w-full rounded-[1.8rem]" />
+          <Skeleton className="h-[520px] w-full rounded-brand" />
+          <Skeleton className="h-96 w-full rounded-brand" />
         </div>
       </div>
     );
@@ -219,35 +219,35 @@ export default function CheckoutDetailsPage() {
         <span className="text-fg">Details</span>
       </nav>
       <div className="mt-4">
-        <p className="eyebrow text-plum">Step 2 of 4</p>
-        <h1 className="mt-1.5 font-display text-5xl font-extrabold leading-[0.92] tracking-tight text-fg sm:text-6xl">Delivery details.</h1>
+        <p className="eyebrow text-link">Step 2 of 4</p>
+        <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Delivery details.</h1>
         <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">Tell us where the comfort should land. We’ll save this so you can move straight to payment.</p>
       </div>
 
       <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-10">
         <div className="space-y-6">
-          <section className="rounded-[1.8rem] border border-border bg-card p-5 shadow-sm sm:p-7">
+          <section className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-7">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-plum font-display text-sm font-extrabold text-cream">2</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-plum font-display text-sm font-medium text-cream">2</span>
               <div>
-                <h2 className="font-display text-2xl font-extrabold text-fg">Contact & address</h2>
+                <h2 className="font-display text-2xl font-medium text-fg">Contact & address</h2>
                 <p className="text-xs text-muted">All fields marked * are required.</p>
               </div>
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="customerName" className="text-xs font-bold uppercase tracking-wider text-muted">Full name *</label>
+                <label htmlFor="customerName" className="text-xs font-semibold text-muted">Full name *</label>
                 <Input id="customerName" {...register("customerName")} className="mt-1.5" placeholder="e.g. Ananya Raman" autoComplete="name" />
                 <FieldError message={errors.customerName?.message} />
               </div>
               <div>
-                <label htmlFor="customerEmail" className="text-xs font-bold uppercase tracking-wider text-muted">Email *</label>
+                <label htmlFor="customerEmail" className="text-xs font-semibold text-muted">Email *</label>
                 <Input id="customerEmail" type="email" {...register("customerEmail")} className="mt-1.5" placeholder="you@example.com" autoComplete="email" />
                 <FieldError message={errors.customerEmail?.message} />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="customerPhone" className="text-xs font-bold uppercase tracking-wider text-muted">Mobile number *</label>
+                <label htmlFor="customerPhone" className="text-xs font-semibold text-muted">Mobile number *</label>
                 <div className="relative mt-1.5">
                   <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted">+91</span>
                   <Input
@@ -263,37 +263,37 @@ export default function CheckoutDetailsPage() {
                 <FieldError message={errors.customerPhone?.message} />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="line1" className="text-xs font-bold uppercase tracking-wider text-muted">Address line 1 *</label>
+                <label htmlFor="line1" className="text-xs font-semibold text-muted">Address line 1 *</label>
                 <Input id="line1" {...register("line1")} className="mt-1.5" placeholder="House / flat no., building, street" autoComplete="address-line1" />
                 <FieldError message={errors.line1?.message} />
               </div>
               <div>
-                <label htmlFor="line2" className="text-xs font-bold uppercase tracking-wider text-muted">Address line 2</label>
+                <label htmlFor="line2" className="text-xs font-semibold text-muted">Address line 2</label>
                 <Input id="line2" {...register("line2")} className="mt-1.5" placeholder="Area, locality (optional)" autoComplete="address-line2" />
                 <FieldError message={errors.line2?.message} />
               </div>
               <div>
-                <label htmlFor="landmark" className="text-xs font-bold uppercase tracking-wider text-muted">Landmark</label>
+                <label htmlFor="landmark" className="text-xs font-semibold text-muted">Landmark</label>
                 <Input id="landmark" {...register("landmark")} className="mt-1.5" placeholder="Near school, temple… (optional)" />
                 <FieldError message={errors.landmark?.message} />
               </div>
               <div>
-                <label htmlFor="city" className="text-xs font-bold uppercase tracking-wider text-muted">City *</label>
+                <label htmlFor="city" className="text-xs font-semibold text-muted">City *</label>
                 <Input id="city" {...register("city")} className="mt-1.5" placeholder="e.g. Madurai" autoComplete="address-level2" />
                 <FieldError message={errors.city?.message} />
               </div>
               <div>
-                <label htmlFor="state" className="text-xs font-bold uppercase tracking-wider text-muted">State *</label>
+                <label htmlFor="state" className="text-xs font-semibold text-muted">State *</label>
                 <Input id="state" {...register("state")} className="mt-1.5" placeholder="e.g. Tamil Nadu" autoComplete="address-level1" />
                 <FieldError message={errors.state?.message} />
               </div>
               <div>
-                <label htmlFor="pincode" className="text-xs font-bold uppercase tracking-wider text-muted">PIN code *</label>
+                <label htmlFor="pincode" className="text-xs font-semibold text-muted">PIN code *</label>
                 <Input id="pincode" {...register("pincode")} className="mt-1.5" placeholder="6-digit PIN code" inputMode="numeric" maxLength={6} autoComplete="postal-code" />
                 <FieldError message={errors.pincode?.message} />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="customerNote" className="text-xs font-bold uppercase tracking-wider text-muted">Delivery note (optional)</label>
+                <label htmlFor="customerNote" className="text-xs font-semibold text-muted">Delivery note (optional)</label>
                 <Textarea id="customerNote" {...register("customerNote")} className="mt-1.5 min-h-20" placeholder="Gift message, delivery instruction or landmark…" rows={3} />
                 <FieldError message={errors.customerNote?.message} />
               </div>
@@ -305,9 +305,9 @@ export default function CheckoutDetailsPage() {
           </Button>
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[1.8rem] border border-border bg-card p-5 shadow-soft sm:p-6">
-            <h2 className="font-display text-2xl font-extrabold text-fg">Order summary</h2>
+        <aside className="lg:sticky lg:top-36 lg:self-start">
+          <div className="rounded-brand border border-border bg-card p-5 shadow-soft sm:p-6">
+            <h2 className="font-display text-2xl font-medium text-fg">Order summary</h2>
 
             {!quote ? (
               <div className="mt-4 space-y-3">
@@ -322,17 +322,17 @@ export default function CheckoutDetailsPage() {
                     <li key={line.variantId} className="flex gap-3">
                       <div className="relative h-16 w-13 shrink-0 overflow-hidden rounded-xl bg-fg/5" style={{ width: 52 }}>
                         {line.image ? <img src={line.image} alt={line.name} className="h-full w-full object-cover" /> : null}
-                        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-fg px-1 text-[10px] font-bold text-bg">{line.quantity}</span>
+                        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-fg px-1 text-xs font-semibold text-bg">{line.quantity}</span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-xs font-bold leading-snug text-fg">{line.name}</p>
-                        <p className="mt-0.5 text-[11px] text-muted">Size {line.size} · {line.colour}</p>
+                        <p className="line-clamp-2 text-xs font-semibold leading-snug text-fg">{line.name}</p>
+                        <p className="mt-0.5 text-xs text-muted">Size {line.size} · {line.colour}</p>
                       </div>
-                      <span className="shrink-0 text-xs font-bold text-fg">{formatINR(line.lineTotal)}</span>
+                      <span className="shrink-0 text-xs font-semibold text-fg">{formatINR(line.lineTotal)}</span>
                     </li>
                   ))}
                   {quote.unavailable.map((item) => (
-                    <li key={item.variantId} className="flex items-center justify-between gap-2 rounded-xl border border-crimson/30 bg-crimson/8 p-2.5 text-[11px] font-semibold text-crimson">
+                    <li key={item.variantId} className="flex items-center justify-between gap-2 rounded-xl border border-crimson/30 bg-crimson/8 p-2.5 text-xs font-semibold text-crimson">
                       <span>{item.reason}</span>
                       <button type="button" onClick={() => removeItem(item.variantId)} className="shrink-0 underline">Remove</button>
                     </li>
@@ -341,9 +341,9 @@ export default function CheckoutDetailsPage() {
 
                 <div className="mt-4 border-t border-border pt-4">
                   {appliedCoupon && quote.couponCode ? (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-600/30 bg-emerald-600/10 px-3 py-2 text-xs font-bold text-emerald-700">
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-600/30 bg-emerald-600/10 px-3 py-2 text-xs font-semibold text-emerald-700">
                       <span className="flex items-center gap-1.5"><Badge variant="success">{quote.couponCode}</Badge> Coupon applied</span>
-                      <button type="button" onClick={() => { setAppliedCoupon(""); setCouponInput(""); }} className="text-[11px] underline">Remove</button>
+                      <button type="button" onClick={() => { setAppliedCoupon(""); setCouponInput(""); }} className="text-xs underline">Remove</button>
                     </div>
                   ) : (
                     <div>
@@ -363,7 +363,7 @@ export default function CheckoutDetailsPage() {
                       {!appliedCoupon ? (
                         <p className="mt-1.5 text-xs text-muted">
                           Try{" "}
-                          <button type="button" className="font-bold text-plum underline" onClick={() => { setCouponInput("WELCOME10"); setAppliedCoupon("WELCOME10"); }}>
+                          <button type="button" className="font-semibold text-link underline" onClick={() => { setCouponInput("WELCOME10"); setAppliedCoupon("WELCOME10"); }}>
                             WELCOME10
                           </button>{" "}
                           for 10% off.
@@ -389,8 +389,8 @@ export default function CheckoutDetailsPage() {
                     <dd className="font-semibold text-fg">{quote.shippingCharge === 0 ? <span className="text-emerald-700">Free</span> : formatINR(quote.shippingCharge)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between border-t border-border pt-3">
-                    <dt className="font-display text-lg font-extrabold text-fg">Total</dt>
-                    <dd className="font-display text-2xl font-extrabold text-fg">{formatINR(quote.total)}</dd>
+                    <dt className="font-display text-lg font-medium text-fg">Total</dt>
+                    <dd className="font-display text-2xl font-medium text-fg">{formatINR(quote.total)}</dd>
                   </div>
                 </dl>
 
@@ -405,12 +405,12 @@ export default function CheckoutDetailsPage() {
                 <Button type="submit" variant="plum" size="lg" className="mt-5 w-full" disabled={blocked}>
                   Continue to payment <ArrowRight className="h-4 w-4" />
                 </Button>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-muted">
-                  <Lock className="h-3.5 w-3.5 text-plum" /> Your details are safe and encrypted
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted">
+                  <Lock className="h-3.5 w-3.5 text-link" /> Your details are safe and encrypted
                 </p>
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border pt-4 text-[10px] font-bold uppercase tracking-wide text-muted">
-                  <span className="flex items-center justify-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-plum" /> Secure</span>
-                  <span className="flex items-center justify-center gap-1"><Truck className="h-3.5 w-3.5 text-plum" /> Fast dispatch</span>
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border pt-4 text-xs font-semibold text-muted">
+                  <span className="flex items-center justify-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-link" /> Secure</span>
+                  <span className="flex items-center justify-center gap-1"><Truck className="h-3.5 w-3.5 text-link" /> Fast dispatch</span>
                 </div>
               </>
             )}

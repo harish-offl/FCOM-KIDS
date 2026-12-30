@@ -40,15 +40,17 @@ export type SiteConfig = {
 const SiteContext = createContext<{ config: SiteConfig | null | undefined }>({ config: undefined });
 
 const FONTS: Record<string, string> = {
-  bricolage: "var(--font-bricolage)",
-  inter: "var(--font-inter)",
-  fraunces: "var(--font-bricolage)",
-  space: "var(--font-bricolage)",
+  bricolage: "var(--font-outfit)",
+  inter: "var(--font-manrope)",
+  fraunces: "var(--font-outfit)",
+  space: "var(--font-outfit)",
+  outfit: "var(--font-outfit)",
+  manrope: "var(--font-manrope)",
 };
 
 const RADII: Record<string, string> = {
-  soft: "1rem",
-  sharp: "0.4rem",
+  soft: "0.75rem",
+  sharp: "0.125rem",
   pill: "1.5rem",
 };
 
@@ -66,9 +68,9 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       root.style.setProperty("--brand-sunshine", custom.colors.sunshine);
       root.style.setProperty("--brand-crimson", custom.colors.crimson);
     }
-    root.style.setProperty("--font-heading", FONTS[custom?.headingFont] ?? "var(--font-bricolage)");
-    root.style.setProperty("--font-body", FONTS[custom?.bodyFont] ?? "var(--font-inter)");
-    root.style.setProperty("--radius", RADII[custom?.radius] ?? "1rem");
+    root.style.setProperty("--font-heading", FONTS[custom?.headingFont] ?? "var(--font-outfit)");
+    root.style.setProperty("--font-body", FONTS[custom?.bodyFont] ?? "var(--font-manrope)");
+    root.style.setProperty("--radius", RADII[custom?.radius] ?? "0.75rem");
 
     if (config.faviconUrl) {
       const existing = document.querySelector<HTMLLinkElement>("link[rel='icon']");

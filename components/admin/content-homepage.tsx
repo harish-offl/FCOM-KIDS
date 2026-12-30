@@ -346,7 +346,7 @@ export function HomepageEditor({ token }: { token: string }) {
                 <Field label="Link URL (optional)" hint="/shop, #new or https://…"><Input value={form.announcement.linkHref} onChange={(event) => set("announcement", { ...form.announcement, linkHref: event.target.value })} placeholder="/shop" maxLength={300} /></Field>
               </div>
               <label className="flex items-center gap-2 text-xs font-bold text-fg">
-                <input type="checkbox" checked={form.announcement.active} onChange={(event) => set("announcement", { ...form.announcement, active: event.target.checked })} className="h-4 w-4 accent-[var(--color-plum,#8E2676)]" />
+                <input type="checkbox" checked={form.announcement.active} onChange={(event) => set("announcement", { ...form.announcement, active: event.target.checked })} className="h-4 w-4 accent-[var(--color-plum,#1B97EA)]" />
                 Show announcement bar
               </label>
             </div>

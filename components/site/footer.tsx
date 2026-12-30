@@ -1,7 +1,6 @@
 "use client";
 
 import { api } from "@/convex/_generated/api";
-import { Marquee, ScallopDivider } from "@/components/motion";
 import { useSite } from "@/components/site-provider";
 import { Button, Input } from "@/components/ui";
 import { cn, formatINR } from "@/lib/utils";
@@ -9,6 +8,7 @@ import { useMutation, useQuery } from "convex/react";
 import { ArrowRight, Check, Mail, MapPin, Phone, Send } from "lucide-react";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "@/components/site/social-icons";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -16,12 +16,14 @@ type FooterData = {
   content?: {
     footer?: { description?: string; copyright?: string };
     newsletter?: { title?: string; description?: string };
+    sections?: Record<string, boolean>;
     social?: { instagramUrl?: string };
   };
   store?: { whatsappNumber?: string; contactNumber?: string; email?: string; address?: string; storeName?: string } | null;
 };
 
 export function Footer() {
+  const pathname = usePathname();
   const { config } = useSite();
   const homepage = useQuery(api.content.getHomepage, {}) as FooterData | null | undefined;
   const categories = useQuery(api.catalog.listCategories, {}) as { _id: string; name: string; slug: string }[] | undefined;
@@ -30,13 +32,13 @@ export function Footer() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
 
+  const showSignup = pathname !== "/" || homepage?.content?.sections?.newsletter === false;
   const footer = homepage?.content?.footer;
   const newsletter = homepage?.content?.newsletter;
   const socials = config?.social ?? {};
   const instagramUrl = socials.instagram || homepage?.content?.social?.instagramUrl || "https://www.instagram.com/";
   const whatsappDigits = (config?.whatsappNumber || "919000000000").replace(/\D/g, "");
   const storeName = config?.storeName || "FCOM Kids";
-  const footerTickerText = `${storeName} · ${config?.tagline || "Fashion Comfort"} · Little looks, big comfort`;
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -72,36 +74,15 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative mt-16">
-      <div className="bg-bg">
-        <ScallopDivider color="var(--brand-espresso)" />
-      </div>
-      <div className="grain bg-espresso text-cream">
-        <p className="sr-only">{footerTickerText}</p>
-        <div className="border-b border-cream/10 py-3" aria-hidden="true">
-          <Marquee speed="slow" className="font-display text-xl font-extrabold uppercase tracking-[0.12em] text-cream/45 sm:text-2xl">
-            {Array.from({ length: 3 }, (_, index) => (
-              <span key={index} className="mx-5 inline-flex items-center gap-5">
-                {footerTickerText}
-                <span className="text-sunshine">✦</span>
-              </span>
-            ))}
-          </Marquee>
-        </div>
+    <footer className={cn("no-print relative", pathname !== "/" && "mt-16")}>
+      <div className="bg-espresso pb-14 text-cream lg:pb-0">
         <div className="container-page relative z-10 pb-8 pt-10 sm:pt-14">
           <div className="grid gap-10 lg:grid-cols-[1.25fr_0.7fr_0.7fr_0.9fr]">
             <div>
-              <div className="flex items-center gap-2.5">
-                <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-cream text-espresso">
-                  <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-                    <circle cx="29" cy="11" r="6" fill="var(--brand-sunshine)" />
-                    <path d="M9 26c4-8 9-12 16-12 1 7-2 14-10 17-3 1-6 1-8 0 0-2 1-3 2-5Z" fill="var(--brand-plum)" />
-                    <circle cx="12" cy="31" r="1.8" fill="var(--brand-crimson)" />
-                  </svg>
-                </span>
+              <div>
                 <div className="leading-none">
-                  <p className="font-display text-2xl font-extrabold tracking-tight">{config?.logoText || "FCOM"}</p>
-                  <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.22em] text-cream/65">
+                  <p className="font-display text-3xl font-semibold tracking-tight">{config?.logoText || "FCOM"}</p>
+                  <p className="mt-1 text-xs font-semibold text-cream/65">
                     {config?.tagline || "Fashion Comfort"}
                   </p>
                 </div>
@@ -131,7 +112,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-display text-sm font-bold uppercase tracking-[0.15em] text-sunshine">Shop</h3>
+              <h3 className="font-display text-base font-medium text-cream">Shop</h3>
               <ul className="mt-4 space-y-2.5">
                 {shopLinks.map((link) => (
                   <li key={link.href}>
@@ -144,7 +125,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-display text-sm font-bold uppercase tracking-[0.15em] text-sunshine">Explore</h3>
+              <h3 className="font-display text-base font-medium text-cream">Explore</h3>
               <ul className="mt-4 space-y-2.5">
                 {exploreLinks.map((link) => (
                   <li key={link.href}>
@@ -154,7 +135,7 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-              <h3 className="mt-7 font-display text-sm font-bold uppercase tracking-[0.15em] text-sunshine">Help</h3>
+              <h3 className="mt-7 font-display text-base font-medium text-cream">Help</h3>
               <ul className="mt-4 space-y-2.5">
                 {helpLinks.map((link) => (
                   <li key={link.href}>
@@ -167,7 +148,8 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-display text-sm font-bold uppercase tracking-[0.15em] text-sunshine">
+              {showSignup ? (<>
+              <h3 className="font-display text-base font-medium text-cream">
                 {newsletter?.title || "Join the FCOM family"}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-cream/75">
@@ -190,20 +172,23 @@ export function Footer() {
                   </Button>
                 </div>
               </form>
+              </>) : (
+                <h3 className="font-display text-base font-medium text-cream">Get in touch</h3>
+              )}
               <div className="mt-6 space-y-2.5 text-sm text-cream/75">
                 {config?.address ? (
                   <p className="flex gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sunshine" /> {config.address}
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cream/60" /> {config.address}
                   </p>
                 ) : null}
                 {config?.contactNumber ? (
                   <a href={`tel:${config.contactNumber.replace(/\s/g, "")}`} className="flex items-center gap-2 transition hover:text-cream">
-                    <Phone className="h-4 w-4 shrink-0 text-sunshine" /> {config.contactNumber}
+                    <Phone className="h-4 w-4 shrink-0 text-cream/60" /> {config.contactNumber}
                   </a>
                 ) : null}
                 {config?.email ? (
                   <a href={`mailto:${config.email}`} className="flex items-center gap-2 transition hover:text-cream">
-                    <Mail className="h-4 w-4 shrink-0 text-sunshine" /> {config.email}
+                    <Mail className="h-4 w-4 shrink-0 text-cream/60" /> {config.email}
                   </a>
                 ) : null}
               </div>
@@ -220,7 +205,7 @@ export function Footer() {
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               {["UPI", "Cards", "Netbanking", "COD", "Razorpay"].map((item) => (
-                <span key={item} className={cn("rounded-md border border-cream/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-cream/70")}>
+                <span key={item} className={cn("rounded-md border border-cream/20 px-2 py-1 text-xs font-semibold text-cream/70")}>
                   {item}
                 </span>
               ))}

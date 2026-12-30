@@ -32,14 +32,14 @@ const DEFAULTS: Customisation = {
   announcementTicker: true,
   announcementTickerSpeed: "slow",
   announcementTickerDirection: "left",
-  colors: { cream: "#F7EEDD", espresso: "#291D1D", plum: "#8E2676", sunshine: "#F3B01C", crimson: "#EE342F" },
+  colors: { cream: "#FFFFFF", espresso: "#0B0F14", plum: "#1B97EA", sunshine: "#D4F34F", crimson: "#FF6B6B" },
 };
 
 const COLOR_FIELDS: { key: keyof Customisation["colors"]; label: string; hint: string }[] = [
   { key: "cream", label: "Cream", hint: "Page background and light surfaces." },
   { key: "espresso", label: "Espresso", hint: "Primary text, footer and deep accents." },
-  { key: "plum", label: "Plum", hint: "Primary buttons, links and brand accents." },
-  { key: "sunshine", label: "Sunshine", hint: "Highlights, badges and playful accents." },
+  { key: "plum", label: "Plum", hint: "Primary sky-blue buttons, links and brand accents." },
+  { key: "sunshine", label: "Sunshine", hint: "Lime highlights, badges and call-to-action accents." },
   { key: "crimson", label: "Crimson", hint: "Sale tags, errors and urgency accents." },
 ];
 
@@ -115,7 +115,7 @@ export default function AdminCustomisePage() {
     if (saving) return;
     const invalid = COLOR_FIELDS.find((field) => !/^#[0-9a-fA-F]{6}$/.test(form.colors[field.key]));
     if (invalid) {
-      toast.error(`${invalid.label} must be a valid 6-digit hex colour (e.g. #8E2676).`);
+      toast.error(`${invalid.label} must be a valid 6-digit hex colour (e.g. #1B97EA).`);
       return;
     }
     setSaving(true);
@@ -154,18 +154,18 @@ export default function AdminCustomisePage() {
         <div className="space-y-5">
           <Panel className="p-5">
             <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-fg"><Type className="h-5 w-5 text-plum" /> Typography</h2>
-            <p className="text-xs text-muted">Bricolage Grotesque is playful and editorial; Inter is clean and neutral.</p>
+            <p className="text-xs text-muted">Outfit is a geometric display sans; Manrope is clean and readable.</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Heading font">
                 <Select value={form.headingFont} onChange={(event) => setForm((prev) => ({ ...prev, headingFont: event.target.value as Customisation["headingFont"] }))}>
-                  <option value="bricolage">Bricolage Grotesque (display)</option>
-                  <option value="inter">Inter (modern sans)</option>
+                  <option value="bricolage">Outfit (display)</option>
+                  <option value="inter">Manrope (modern sans)</option>
                 </Select>
               </Field>
               <Field label="Body font">
                 <Select value={form.bodyFont} onChange={(event) => setForm((prev) => ({ ...prev, bodyFont: event.target.value as Customisation["bodyFont"] }))}>
-                  <option value="inter">Inter (recommended for reading)</option>
-                  <option value="bricolage">Bricolage Grotesque</option>
+                  <option value="inter">Manrope (recommended for reading)</option>
+                  <option value="bricolage">Outfit (display)</option>
                 </Select>
               </Field>
             </div>

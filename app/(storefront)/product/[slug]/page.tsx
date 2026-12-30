@@ -68,7 +68,7 @@ function RatingStars({ value, size = "md" }: { value: number; size?: "sm" | "md"
   return (
     <span className="inline-flex items-center gap-0.5" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={cn(sizeClass, n <= Math.round(value) ? "fill-sunshine text-sunshine" : "text-fg/20")} />
+        <Star key={n} className={cn(sizeClass, n <= Math.round(value) ? "fill-fg text-fg" : "text-fg/20")} />
       ))}
     </span>
   );
@@ -121,11 +121,11 @@ function ReviewForm({ productId }: { productId: Id<"products"> }) {
 
   if (done) {
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-[1.6rem] border border-dashed border-border bg-card/60 p-8 text-center">
+      <div className="flex h-full flex-col items-center justify-center rounded-brand border border-dashed border-border bg-card/60 p-8 text-center">
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600">
           <Check className="h-7 w-7" />
         </span>
-        <h3 className="mt-4 font-display text-2xl font-extrabold text-fg">Thank you for sharing!</h3>
+        <h3 className="mt-4 font-display text-2xl font-medium text-fg">Thank you for sharing!</h3>
         <p className="mt-2 max-w-sm text-sm text-muted">
           Your review has been submitted for moderation. It’ll appear here once our team approves it.
         </p>
@@ -137,11 +137,11 @@ function ReviewForm({ productId }: { productId: Id<"products"> }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-[1.6rem] border border-border bg-card p-5 shadow-sm sm:p-6">
-      <h3 className="font-display text-2xl font-extrabold text-fg">Share your experience</h3>
+    <form onSubmit={submit} className="rounded-brand border border-border bg-card p-5 shadow-sm sm:p-6">
+      <h3 className="font-display text-2xl font-medium text-fg">Share your experience</h3>
       <p className="mt-1 text-sm text-muted">Reviews are moderated before they appear on the store.</p>
       <div className="mt-4">
-        <span className="text-xs font-bold uppercase tracking-wider text-muted">Your rating</span>
+        <span className="text-xs font-semibold text-muted">Your rating</span>
         <div className="mt-2 flex items-center gap-1.5">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
@@ -151,7 +151,7 @@ function ReviewForm({ productId }: { productId: Id<"products"> }) {
               aria-label={`${n} star${n > 1 ? "s" : ""}`}
               className="rounded-md p-0.5 transition hover:scale-110"
             >
-              <Star className={cn("h-7 w-7", n <= rating ? "fill-sunshine text-sunshine" : "text-fg/20")} />
+              <Star className={cn("h-7 w-7", n <= rating ? "fill-fg text-fg" : "text-fg/20")} />
             </button>
           ))}
           <span className="ml-2 text-sm font-semibold text-muted">{rating} / 5</span>
@@ -159,20 +159,20 @@ function ReviewForm({ productId }: { productId: Id<"products"> }) {
       </div>
       <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
         <div>
-          <label htmlFor="review-name" className="text-xs font-bold uppercase tracking-wider text-muted">Your name *</label>
+          <label htmlFor="review-name" className="text-xs font-semibold text-muted">Your name *</label>
           <Input id="review-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Priya S." className="mt-1.5" maxLength={60} required />
         </div>
         <div>
-          <label htmlFor="review-email" className="text-xs font-bold uppercase tracking-wider text-muted">Email (optional)</label>
+          <label htmlFor="review-email" className="text-xs font-semibold text-muted">Email (optional)</label>
           <Input id="review-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-1.5" />
         </div>
       </div>
       <div className="mt-3.5">
-        <label htmlFor="review-title" className="text-xs font-bold uppercase tracking-wider text-muted">Review title</label>
+        <label htmlFor="review-title" className="text-xs font-semibold text-muted">Review title</label>
         <Input id="review-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Sum it up in a few words" className="mt-1.5" maxLength={100} />
       </div>
       <div className="mt-3.5">
-        <label htmlFor="review-body" className="text-xs font-bold uppercase tracking-wider text-muted">Your review *</label>
+        <label htmlFor="review-body" className="text-xs font-semibold text-muted">Your review *</label>
         <Textarea id="review-body" value={body} onChange={(e) => setBody(e.target.value)} placeholder="How is the fabric, fit and comfort?" className="mt-1.5" rows={4} maxLength={1200} required />
       </div>
       <Button type="submit" variant="plum" loading={loading} className="mt-4">
@@ -218,7 +218,7 @@ export default function ProductPage() {
         <Skeleton className="h-4 w-64" />
         <div className="mt-6 grid gap-8 lg:grid-cols-2">
           <div>
-            <Skeleton className="aspect-[4/5] w-full rounded-[2rem]" />
+            <Skeleton className="aspect-[4/5] w-full rounded-brand" />
             <div className="mt-3 flex gap-2">
               {[0, 1, 2].map((i) => (
                 <Skeleton key={i} className="h-20 w-20 rounded-xl" />
@@ -324,21 +324,20 @@ export default function ProductPage() {
           <span className="truncate text-fg">{product.name}</span>
         </nav>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+        <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 xl:gap-20">
           {/* Gallery */}
-          <div>
-            <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card shadow-soft">
-              <div className="aspect-[4/5] w-full overflow-hidden bg-fg/5">
+          <div className="min-w-0">
+            <div className="relative overflow-hidden rounded-brand bg-card">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-fg/5 lg:aspect-auto lg:h-[min(80vh,820px)]">
                 {images[activeImage] ? (
-                  <img src={images[activeImage]} alt={product.name} className="h-full w-full object-cover" />
+                  <img src={images[activeImage]} alt={product.name} className="h-full w-full object-cover object-top" />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-plum/10 font-display text-3xl font-extrabold text-plum">FCOM Kids</div>
+                  <div className="flex h-full w-full items-center justify-center bg-plum/10 font-display text-3xl font-medium text-link">FCOM Kids</div>
                 )}
               </div>
               <div className="pointer-events-none absolute left-4 top-4 flex flex-col gap-1.5">
-                {product.isNewArrival ? <Badge variant="plum">New arrival</Badge> : null}
-                {product.isBestSeller ? <Badge variant="sunshine">Best seller</Badge> : null}
-                {product.discountPercent > 0 ? <Badge variant="crimson">Save {product.discountPercent}%</Badge> : null}
+                {product.isNewArrival ? <Badge variant="plum">New arrival</Badge> : product.isBestSeller ? <Badge variant="plum">Best seller</Badge> : null}
+                {product.discountPercent > 0 ? <Badge variant="sunshine">Save {product.discountPercent}%</Badge> : null}
               </div>
               <button
                 type="button"
@@ -372,19 +371,19 @@ export default function ProductPage() {
               </div>
             )}
 
-            <div className="mt-5 hidden gap-3 rounded-[1.4rem] border border-border bg-card p-4 sm:grid sm:grid-cols-3">
+            <div className="mt-5 hidden gap-3 border-y border-border py-5 sm:grid sm:grid-cols-3">
               {[
                 { icon: Truck, title: "Free shipping", text: `Orders ${formatINR(threshold)}+` },
                 { icon: RefreshCcw, title: "Easy returns", text: "7-day exchange" },
                 { icon: ShieldCheck, title: "Secure checkout", text: "UPI · Cards · COD" },
               ].map((item) => (
                 <div key={item.title} className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-plum/10 text-plum">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card text-fg">
                     <item.icon className="h-4 w-4" />
                   </span>
                   <div className="leading-tight">
-                    <p className="text-xs font-extrabold text-fg">{item.title}</p>
-                    <p className="mt-0.5 text-[11px] text-muted">{item.text}</p>
+                    <p className="text-xs font-semibold text-fg">{item.title}</p>
+                    <p className="mt-0.5 text-xs text-muted">{item.text}</p>
                   </div>
                 </div>
               ))}
@@ -392,37 +391,37 @@ export default function ProductPage() {
           </div>
 
           {/* Info panel */}
-          <div>
+          <div className="min-w-0 lg:sticky lg:top-36">
             <div className="flex flex-wrap items-center gap-2">
-              <Link href={`/shop?category=${product.categorySlug}`} className="eyebrow text-plum hover:underline">
+              <Link href={`/shop?category=${product.categorySlug}`} className="eyebrow text-link hover:underline">
                 {product.categoryName}
               </Link>
               <span className="text-muted">·</span>
               <span className="text-xs font-semibold text-muted">SKU {product.sku}</span>
             </div>
-            <h1 className="mt-2.5 font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-fg sm:text-5xl">{product.name}</h1>
+            <h1 className="mt-2.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">{product.name}</h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="inline-flex items-center gap-2">
                 <RatingStars value={product.rating} />
-                <span className="text-sm font-bold text-fg">{product.reviewCount > 0 ? product.rating.toFixed(1) : "New"}</span>
-                <a href="#reviews" className="text-xs font-semibold text-muted underline-offset-2 hover:text-plum hover:underline">
+                <span className="text-sm font-semibold text-fg">{product.reviewCount > 0 ? product.rating.toFixed(1) : "New"}</span>
+                <a href="#reviews" className="text-xs font-semibold text-muted underline-offset-2 hover:text-link hover:underline">
                   {product.reviewCount > 0 ? `${product.reviewCount} ${product.reviewCount === 1 ? "review" : "reviews"}` : "Be the first to review"}
                 </a>
               </span>
               {typeof product.soldCount === "number" && product.soldCount > 0 ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-plum/10 px-2.5 py-1 text-xs font-bold text-plum">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-plum/10 px-2.5 py-1 text-xs font-semibold text-link">
                   <Sparkles className="h-3.5 w-3.5" /> {product.soldCount}+ sold
                 </span>
               ) : null}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-baseline gap-3">
-              <span className="font-display text-4xl font-extrabold text-fg">{formatINR(selectedPrice)}</span>
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="font-display text-3xl font-medium leading-none text-fg">{formatINR(selectedPrice)}</span>
               {product.compareAtPrice ? (
                 <>
-                  <span className="text-base font-medium text-muted line-through">{formatINR(product.mrp)}</span>
-                  <Badge variant="crimson" className="text-xs">You save {formatINR(product.mrp - selectedPrice)}</Badge>
+                  <span className="text-base font-medium leading-none text-muted line-through">{formatINR(product.mrp)}</span>
+                  <Badge variant="sunshine">You save {formatINR(product.mrp - selectedPrice)}</Badge>
                 </>
               ) : null}
               <span className="w-full text-xs font-medium text-muted">Inclusive of all taxes</span>
@@ -432,11 +431,11 @@ export default function ProductPage() {
 
             {/* Variant selection */}
             <div className="mt-7">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-extrabold text-fg">Select size</span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
-                  <Ruler className="h-3.5 w-3.5" /> Age / size guide
-                </span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold text-fg">Select size</span>
+                <Link href="/contact" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted underline-offset-4 hover:text-fg hover:underline">
+                  <Ruler className="h-4 w-4" /> Need help with size?
+                </Link>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.variants.length === 0 ? (
@@ -455,15 +454,15 @@ export default function ProductPage() {
                           setQuantity(1);
                         }}
                         className={cn(
-                          "relative min-w-[4.2rem] rounded-2xl border px-4 py-2.5 text-left transition",
+                          "relative w-[6.5rem] shrink-0 rounded-brand border px-3.5 py-2.5 text-left transition",
                           active ? "border-fg bg-fg text-bg shadow-sm" : "border-border bg-card text-fg hover:border-fg/50",
                           soldOut && "cursor-not-allowed border-dashed bg-transparent text-muted/50 line-through hover:border-border",
                         )}
                       >
-                        <span className="block text-sm font-extrabold leading-tight">{variant.size}</span>
-                        <span className={cn("mt-0.5 block text-[10px] font-semibold", active ? "text-bg/70" : "text-muted")}>{variant.colour}</span>
+                        <span className="block text-sm font-semibold leading-tight">{variant.size}</span>
+                        <span className={cn("mt-0.5 block text-xs font-semibold", active ? "text-bg/70" : "text-muted")}>{variant.colour}</span>
                         {!soldOut && variant.available <= 3 ? (
-                          <span className="absolute -right-1.5 -top-1.5 rounded-full bg-crimson px-1.5 py-0.5 text-[9px] font-extrabold text-cream">
+                          <span className="absolute -right-1.5 -top-1.5 rounded-full bg-crimson px-1.5 py-0.5 text-xs font-semibold text-cream">
                             {variant.available} left
                           </span>
                         ) : null}
@@ -473,7 +472,7 @@ export default function ProductPage() {
                 )}
               </div>
               {selectedVariant ? (
-                <p className={cn("mt-3 flex items-center gap-1.5 text-xs font-bold", outOfStock ? "text-crimson" : lowStock ? "text-amber-700" : "text-emerald-700")}>
+                <p className={cn("mt-3 flex items-center gap-1.5 text-xs font-semibold", outOfStock ? "text-crimson" : lowStock ? "text-amber-700" : "text-emerald-700")}>
                   {outOfStock ? (
                     <>This size is out of stock — try another size.</>
                   ) : lowStock ? (
@@ -488,8 +487,8 @@ export default function ProductPage() {
             </div>
 
             {/* Quantity + CTA */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <div className="inline-flex h-13 items-center justify-between rounded-full border border-border bg-card px-2 sm:w-36">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="inline-flex h-13 w-full shrink-0 items-center justify-between rounded-full border border-border bg-card px-2 sm:w-36">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -499,7 +498,7 @@ export default function ProductPage() {
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="min-w-6 text-center text-base font-extrabold">{quantity}</span>
+                <span className="min-w-6 text-center text-base font-semibold">{quantity}</span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(maxQty || 1, q + 1))}
@@ -510,10 +509,10 @@ export default function ProductPage() {
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
-              <Button type="button" variant="plum" size="lg" className="flex-1" onClick={handleAdd} disabled={outOfStock}>
+              <Button type="button" variant="plum" size="lg" className="min-w-0 flex-1" onClick={handleAdd} disabled={outOfStock}>
                 <ShoppingBag className="h-5 w-5" /> {outOfStock ? "Out of stock" : "Add to bag"}
               </Button>
-              <Button type="button" variant="sunshine" size="lg" className="flex-1" onClick={handleBuyNow} disabled={outOfStock}>
+              <Button type="button" variant="outline" size="lg" className="min-w-0 flex-1" onClick={handleBuyNow} disabled={outOfStock}>
                 Buy it now
               </Button>
             </div>
@@ -522,7 +521,7 @@ export default function ProductPage() {
               type="button"
               onClick={() => toggle(product._id, product.name)}
               className={cn(
-                "mt-3 inline-flex items-center gap-2 rounded-full px-1 py-1 text-sm font-bold transition hover:text-crimson",
+                "mt-3 inline-flex items-center gap-2 rounded-full px-1 py-1 text-sm font-semibold transition hover:text-crimson",
                 wanted ? "text-crimson" : "text-muted",
               )}
             >
@@ -531,14 +530,14 @@ export default function ProductPage() {
             </button>
 
             {/* Quick trust list mobile */}
-            <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-[1.4rem] border border-border bg-card p-4 text-sm sm:hidden">
-              <p className="flex items-center gap-2 text-fg"><Truck className="h-4 w-4 text-plum" /> Free shipping on orders {formatINR(threshold)}+</p>
-              <p className="flex items-center gap-2 text-fg"><PackageCheck className="h-4 w-4 text-plum" /> Dispatched in 1–2 business days</p>
-              <p className="flex items-center gap-2 text-fg"><RefreshCcw className="h-4 w-4 text-plum" /> Easy 7-day returns & exchanges</p>
+            <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-brand border border-border bg-card p-4 text-sm sm:hidden">
+              <p className="flex items-center gap-2 text-fg"><Truck className="h-4 w-4 text-link" /> Free shipping on orders {formatINR(threshold)}+</p>
+              <p className="flex items-center gap-2 text-fg"><PackageCheck className="h-4 w-4 text-link" /> Dispatched in 1–2 business days</p>
+              <p className="flex items-center gap-2 text-fg"><RefreshCcw className="h-4 w-4 text-link" /> Easy 7-day returns & exchanges</p>
             </div>
 
             {/* Accordions */}
-            <Accordion type="single" collapsible defaultValue="details" className="mt-7 rounded-[1.4rem] border border-border bg-card px-5">
+            <Accordion type="single" collapsible defaultValue="details" className="mt-7 border-t border-border">
               <AccordionItem value="details">
                 <AccordionTrigger>Product details</AccordionTrigger>
                 <AccordionContent>{product.description || product.shortDescription || "Product details coming soon."}</AccordionContent>
@@ -570,11 +569,11 @@ export default function ProductPage() {
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="eyebrow text-plum">Parent reviews</p>
-              <h2 className="mt-2 font-display text-4xl font-extrabold leading-[0.95] sm:text-5xl">What families are saying.</h2>
-              <div className="mt-6 flex items-center gap-5 rounded-[1.6rem] border border-border bg-bg p-5">
+              <p className="eyebrow text-link">Parent reviews</p>
+              <h2 className="mt-2 font-display text-4xl font-medium leading-[1.05] sm:text-5xl">What families are saying.</h2>
+              <div className="mt-6 flex items-center gap-5 rounded-brand border border-border bg-bg p-5">
                 <div className="text-center">
-                  <p className="font-display text-5xl font-extrabold leading-none text-fg">{product.reviewCount > 0 ? product.rating.toFixed(1) : "—"}</p>
+                  <p className="font-display text-5xl font-medium leading-none text-fg">{product.reviewCount > 0 ? product.rating.toFixed(1) : "—"}</p>
                   <RatingStars value={product.rating} size="sm" />
                   <p className="mt-1.5 text-xs font-semibold text-muted">{product.reviewCount} approved {product.reviewCount === 1 ? "review" : "reviews"}</p>
                 </div>
@@ -582,7 +581,7 @@ export default function ProductPage() {
                   {ratingBreakdown.map((row) => (
                     <div key={row.star} className="flex items-center gap-2 text-xs font-semibold text-muted">
                       <span className="w-3">{row.star}</span>
-                      <Star className="h-3 w-3 fill-sunshine text-sunshine" />
+                      <Star className="h-3 w-3 fill-fg text-fg" />
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-fg/10">
                         <div
                           className="h-full rounded-full bg-sunshine"
@@ -600,27 +599,27 @@ export default function ProductPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {product.reviews.map((review) => (
                   <Reveal key={review._id}>
-                    <figure className="flex h-full flex-col rounded-[1.4rem] border border-border bg-bg p-5">
+                    <figure className="flex h-full flex-col rounded-brand border border-border bg-bg p-5">
                       <div className="flex items-center justify-between gap-2">
                         <RatingStars value={review.rating} size="sm" />
-                        <span className="text-[11px] font-semibold text-muted">{formatDay(review.createdAt)}</span>
+                        <span className="text-xs font-semibold text-muted">{formatDay(review.createdAt)}</span>
                       </div>
-                      {review.title ? <figcaption className="mt-2.5 font-display text-lg font-bold leading-snug text-fg">{review.title}</figcaption> : null}
+                      {review.title ? <figcaption className="mt-2.5 font-display text-lg font-medium leading-snug text-fg">{review.title}</figcaption> : null}
                       <blockquote className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{review.body}</blockquote>
-                      <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-fg">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-plum font-display text-[10px] font-extrabold text-cream">
+                      <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-semibold text-fg">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-plum font-display text-xs font-medium text-cream">
                           {review.customerName.slice(0, 2).toUpperCase()}
                         </span>
                         {review.customerName}
-                        <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Verified</span>
+                        <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-700">Verified</span>
                       </p>
                     </figure>
                   </Reveal>
                 ))}
                 {product.reviews.length === 0 && (
-                  <div className="flex flex-col items-center justify-center rounded-[1.4rem] border border-dashed border-border bg-bg p-8 text-center sm:col-span-2">
+                  <div className="flex flex-col items-center justify-center rounded-brand border border-dashed border-border bg-bg p-8 text-center sm:col-span-2">
                     <Star className="h-8 w-8 text-sunshine" />
-                    <p className="mt-3 font-display text-xl font-extrabold text-fg">No reviews yet</p>
+                    <p className="mt-3 font-display text-xl font-medium text-fg">No reviews yet</p>
                     <p className="mt-1 max-w-sm text-sm text-muted">Be the first to share how this piece fits, feels and holds up to playtime.</p>
                   </div>
                 )}
@@ -638,8 +637,8 @@ export default function ProductPage() {
         <section className="container-page py-14 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow text-plum">You might also like</p>
-              <h2 className="mt-2 font-display text-4xl font-extrabold leading-[0.95] sm:text-5xl">More from {product.categoryName}.</h2>
+              <p className="eyebrow text-link">You might also like</p>
+              <h2 className="mt-2 font-display text-4xl font-medium leading-[1.05] sm:text-5xl">More from {product.categoryName}.</h2>
             </div>
             <Button asChild variant="outline">
               <Link href={`/shop?category=${product.categorySlug}`}>
@@ -656,6 +655,17 @@ export default function ProductPage() {
           <Link href="/shop">
             <ArrowLeft className="h-4 w-4" /> Back to all styles
           </Link>
+        </Button>
+      </div>
+
+      {/* Phone: keep price and add-to-bag within thumb reach */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-border bg-bg px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 lg:hidden">
+        <div className="shrink-0">
+          <p className="text-lg font-semibold leading-tight">{formatINR(selectedPrice)}</p>
+          {selectedVariant ? <p className="text-xs text-muted">Size {selectedVariant.size}</p> : null}
+        </div>
+        <Button type="button" size="lg" className="flex-1" onClick={handleAdd} disabled={outOfStock}>
+          {outOfStock ? "Out of stock" : "Add to bag"}
         </Button>
       </div>
     </div>

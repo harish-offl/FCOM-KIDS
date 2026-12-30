@@ -38,12 +38,12 @@ export function RibbonTicker({
   return (
     <div className={cn("relative isolate overflow-hidden py-9 sm:py-12", className)} aria-label="FCOM store highlights">
       <div className="relative left-1/2 z-0 w-[112%] -translate-x-1/2 rotate-[-2.2deg] bg-plum py-2.5 text-cream shadow-[0_14px_34px_-16px_rgba(41,29,29,0.5)] sm:py-3">
-        <Marquee speed="slow" reverse className="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.1em] sm:text-sm lg:text-[15px]">
+        <Marquee speed="slow" reverse className="font-display text-xs font-medium uppercase leading-none tracking-[0.1em] sm:text-sm lg:text-[15px]">
           <StripContent items={topItems} starClass="text-sunshine" />
         </Marquee>
       </div>
       <div className="relative left-1/2 z-10 -mt-3.5 w-[112%] -translate-x-1/2 rotate-[2.2deg] bg-espresso py-2.5 text-cream shadow-pop sm:-mt-4 sm:py-3">
-        <Marquee speed="slow" className="font-display text-[11px] font-extrabold uppercase leading-none tracking-[0.1em] sm:text-sm lg:text-[15px]">
+        <Marquee speed="slow" className="font-display text-xs font-medium uppercase leading-none tracking-[0.1em] sm:text-sm lg:text-[15px]">
           <StripContent items={bottomItems} starClass="text-sunshine" />
         </Marquee>
       </div>
