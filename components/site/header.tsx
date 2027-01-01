@@ -5,6 +5,7 @@ import { useSite } from "@/components/site-provider";
 import { useCart } from "@/components/cart-provider";
 import { useWishlist } from "@/components/wishlist-provider";
 import { Marquee } from "@/components/motion";
+import { ScrollThread } from "@/components/scroll";
 import { MobileNav } from "@/components/site/mobile-nav";
 import { Button, Dialog, DialogContent, DialogTitle, Input, SheetContent } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -189,6 +190,7 @@ export function Header() {
           ))}
           <Link href="/collections" className="ml-auto whitespace-nowrap text-muted underline-offset-8 hover:text-fg hover:underline">Collections</Link>
         </nav>
+        <ScrollThread />
       </header>
 
       <MobileNav onSearch={() => setSearchOpen(true)} />

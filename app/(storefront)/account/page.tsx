@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { api } from "@/convex/_generated/api";
 import { Button, Input } from "@/components/ui";
 import { cn, formatDate, formatINR, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, statusBadgeClass, titleCase } from "@/lib/utils";
@@ -73,7 +74,7 @@ export default function AccountPage() {
             <span className="text-fg">My orders</span>
           </nav>
           <p className="eyebrow mt-5 text-link">Your FCOM account</p>
-          <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">All your orders.</h1>
+          <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl"><SewnText text="All your orders." stitched /></h1>
           <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">Sign in with the email and mobile number you used at checkout to see every order you’ve placed with us.</p>
         </div>
       </section>

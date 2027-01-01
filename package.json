@@ -4,7 +4,8 @@
   "private": true,
   "description": "FCOM Kids – Fashion Comfort. Premium children's fashion e-commerce storefront + admin dashboard.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "convex dev --start \"next dev\"",
+    "dev:web": "next dev",
     "dev:backend": "convex dev",
     "build": "next build",
     "start": "next start",

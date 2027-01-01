@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { api } from "@/convex/_generated/api";
 import { Reveal } from "@/components/motion";
 import { Badge, Button, EmptyState, Skeleton } from "@/components/ui";
@@ -32,7 +33,7 @@ export default function CollectionsPage() {
           </nav>
           <p className="eyebrow mt-5 text-link">Curated edits</p>
           <h1 className="mt-2 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">
-            Collections for every kind of little adventure.
+            <SewnText text="Collections for every kind of little adventure." stitched />
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             From rugged denim days to celebration-ready co-ord sets — explore our curated edits and find the perfect fit for their personality.

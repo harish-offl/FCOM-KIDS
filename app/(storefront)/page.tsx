@@ -2,6 +2,7 @@
 
 import { api } from "@/convex/_generated/api";
 import { ProductGrid, type ProductCardData } from "@/components/site/product-card";
+import { Drift, SewnText, ThreadStatement, Unveil } from "@/components/scroll";
 import { useSite } from "@/components/site-provider";
 import { Button, EmptyState, Input, Skeleton, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { cn, formatINR } from "@/lib/utils";
@@ -109,7 +110,7 @@ function SectionHeading({ title, description, action }: { title: string; descrip
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
       <div className="max-w-2xl">
-        <h2 className="font-display text-3xl font-medium text-fg sm:text-[2.6rem]">{title}</h2>
+        <h2 className="font-display text-3xl font-medium text-fg sm:text-[2.6rem]"><SewnText text={title} stitched /></h2>
         {description ? <p className="mt-3 text-base leading-relaxed text-muted">{description}</p> : null}
       </div>
       {action ? (
@@ -148,7 +149,7 @@ function NewsletterBanner({ title, description }: { title?: string; description?
     <section className="bg-sunshine text-espresso">
       <div className="container-page grid gap-8 py-14 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div>
-          <h2 className="font-display text-4xl font-medium sm:text-5xl">{title || "Join the FCOM family"}</h2>
+          <h2 className="font-display text-4xl font-medium sm:text-5xl"><SewnText text={title || "Join the FCOM family"} /></h2>
           <p className="mt-4 max-w-lg text-base leading-relaxed">
             {description || "Be first to know about new arrivals, festive edits and exclusive offers."}
           </p>
@@ -261,7 +262,7 @@ export default function HomePage() {
       {sections.hero !== false && hero.active !== false && (
         <section className="grid bg-plum text-espresso lg:h-[min(42rem,calc(100vh-9.5rem))] lg:min-h-[34rem] lg:grid-cols-[1.15fr_0.85fr_0.6fr]">
           <div className="order-2 flex flex-col justify-center px-4 py-8 sm:px-6 sm:py-14 lg:order-1 lg:px-10 xl:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
-            <h1 className="font-display text-[clamp(2.75rem,5.4vw,5.25rem)] font-medium leading-none tracking-[-0.035em]">{heading}</h1>
+            <h1 className="font-display text-[clamp(2.75rem,5.4vw,5.25rem)] font-medium leading-none tracking-[-0.035em]"><SewnText text={heading} /></h1>
             <p className="mt-6 max-w-md text-base font-medium leading-relaxed sm:text-lg">{hero.description}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Button asChild size="lg" className="px-9">
@@ -300,13 +301,13 @@ export default function HomePage() {
         <section className="container-page pt-14 sm:pt-20">
           <SectionHeading title="Shop by category" action={{ label: "View all styles", href: "/shop" }} />
           <div className="hide-scrollbar -mx-4 mt-7 grid snap-x snap-mandatory scroll-px-4 auto-cols-[42%] grid-flow-col gap-3 overflow-x-auto px-4 sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0">
-            {categories.slice(0, 8).map((category) => (
+            {categories.slice(0, 8).map((category, index) => (
               <Link key={category._id} href={`/shop?category=${category.slug}`} className="group snap-start">
-                <div className="aspect-[4/5] overflow-hidden rounded-brand bg-card">
+                <Unveil className="aspect-[4/5] overflow-hidden rounded-brand bg-card" delay={(index % 4) * 0.08}>
                   {category.image ? (
                     <img src={category.image} alt="" loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
                   ) : null}
-                </div>
+                </Unveil>
                 <h3 className="mt-3 font-display text-lg font-medium underline-offset-4 group-hover:underline sm:text-xl">{category.name}</h3>
               </Link>
             ))}
@@ -319,7 +320,7 @@ export default function HomePage() {
         <section className="container-page pt-14 sm:pt-20">
           <div className="grid gap-6 rounded-brand bg-card p-6 sm:p-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-center">
             <div>
-              <h2 className="font-display text-2xl font-medium sm:text-3xl">Shop by size</h2>
+              <h2 className="font-display text-2xl font-medium sm:text-3xl"><SewnText text="Shop by size" stitched /></h2>
               <p className="mt-2 text-base text-muted">Go straight to styles that fit.</p>
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -352,7 +353,7 @@ export default function HomePage() {
               .map((tab) => (
                 <TabsContent key={tab.value} value={tab.value} className="mt-7">
                   {tab.products.length ? (
-                    <ProductGrid products={tab.products.slice(0, 8)} />
+                    <ProductGrid products={tab.products.slice(0, 8)} revealOnScroll />
                   ) : (
                     <EmptyState title="Nothing here just yet" description="New styles are on the way. Browse the full shop in the meantime." />
                   )}
@@ -362,14 +363,19 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* ── Statement ────────────────────────────────────────────────── */}
+      <ThreadStatement text="Made for climbing, spinning, hiding and growing. Fashion that feels like comfort." backdrop="Fashion Comfort" />
+
       {/* ── Promo banner ─────────────────────────────────────────────── */}
       {sections.promo !== false && banner && (
         <section className="grid bg-espresso text-cream md:grid-cols-2">
           <div className="h-80 overflow-hidden sm:h-[26rem] md:h-[36rem]">
-            <img src={photoOr(banner.image, "/images/girls-collection.jpg")} alt="" loading="lazy" className="h-full w-full object-cover object-[50%_25%]" />
+            <Drift>
+              <img src={photoOr(banner.image, "/images/girls-collection.jpg")} alt="" loading="lazy" className="h-full w-full object-cover object-[50%_25%]" />
+            </Drift>
           </div>
           <div className="flex flex-col items-start justify-center px-4 py-12 sm:px-10 sm:py-20 lg:px-20">
-            <h2 className="font-display text-4xl font-medium sm:text-5xl lg:text-6xl">{banner.title}</h2>
+            <h2 className="font-display text-4xl font-medium sm:text-5xl lg:text-6xl"><SewnText text={banner.title} stitched /></h2>
             {banner.description ? <p className="mt-5 max-w-md text-base leading-relaxed text-cream/80 sm:text-lg">{banner.description}</p> : null}
             <Button asChild variant="sunshine" size="lg" className="mt-8">
               <Link href={banner.ctaHref || "/shop"}>{banner.ctaLabel || "Shop now"}</Link>
@@ -401,11 +407,13 @@ export default function HomePage() {
       {/* ── About ───────────────────────────────────────────────────── */}
       {sections.about !== false && content.about && (
         <section className="container-page grid gap-8 py-14 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-20">
-          <div className="aspect-[4/5] max-h-[40rem] w-full overflow-hidden rounded-brand bg-card">
-            <img src={photoOr(content.about.image, "/images/kids-group.jpg")} alt="" loading="lazy" className="h-full w-full object-cover" />
-          </div>
+          <Unveil className="aspect-[4/5] max-h-[40rem] w-full overflow-hidden rounded-brand bg-card">
+            <Drift>
+              <img src={photoOr(content.about.image, "/images/kids-group.jpg")} alt="" loading="lazy" className="h-full w-full object-cover" />
+            </Drift>
+          </Unveil>
           <div>
-            <h2 className="font-display text-3xl font-medium sm:text-5xl">{content.about.title}</h2>
+            <h2 className="font-display text-3xl font-medium sm:text-5xl"><SewnText text={content.about.title} stitched /></h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">{content.about.description}</p>
             <dl className="mt-8 max-w-xl divide-y divide-border border-y border-border">
               {(content.about.points ?? []).map((point) => (
@@ -473,7 +481,7 @@ export default function HomePage() {
       {sections.social !== false && content.social && (content.social.images ?? []).length > 0 && (
         <section className="pb-14 sm:pb-20">
           <div className="container-page flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-3xl font-medium sm:text-[2.6rem]">{content.social.title || "Follow the fun"}</h2>
+            <h2 className="font-display text-3xl font-medium sm:text-[2.6rem]"><SewnText text={content.social.title || "Follow the fun"} stitched /></h2>
             <a href={socialUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
               <InstagramIcon className="h-4 w-4" /> {socialHandle}
             </a>

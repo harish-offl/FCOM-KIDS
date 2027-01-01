@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { Reveal } from "@/components/motion";
 import { useSite } from "@/components/site-provider";
 import { Button } from "@/components/ui";
@@ -76,7 +77,7 @@ export default function AboutPage() {
       <section className="container-page mt-12 sm:mt-16">
         <div className="text-center">
           <p className="eyebrow text-link">What we stand for</p>
-          <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-fg sm:text-5xl">Comfort is our craft.</h2>
+          <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-fg sm:text-5xl"><SewnText text="Comfort is our craft." stitched /></h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted">Four promises that guide every fabric we pick and every stitch we approve.</p>
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -94,7 +95,7 @@ export default function AboutPage() {
         <div className="grid overflow-hidden rounded-brand border border-border bg-card shadow-sm lg:grid-cols-2">
           <div className="order-2 p-6 sm:p-10 lg:order-1">
             <p className="eyebrow text-link">From our family to yours</p>
-            <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-fg">A little store with a big heart.</h2>
+            <h2 className="mt-2 font-display text-4xl font-medium tracking-tight text-fg"><SewnText text="A little store with a big heart." stitched /></h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               At our store in {config?.address?.split(",").slice(-2).join(",").trim() || "Madurai"}, parents are welcome to feel the fabrics, check the fits and let kids pick their favourites. We remember our regulars by name and their little ones by their favourite colours.
             </p>
@@ -123,7 +124,7 @@ export default function AboutPage() {
         <div className="relative overflow-hidden rounded-brand bg-espresso px-6 py-10 text-center text-cream sm:px-10 sm:py-14">
           <div className="relative">
             <p className="eyebrow text-sunshine">Ready to get comfy?</p>
-            <h2 className="mx-auto mt-2 max-w-2xl font-display text-4xl font-medium tracking-tight text-cream sm:text-5xl">Find their next favourite outfit.</h2>
+            <h2 className="mx-auto mt-2 max-w-2xl font-display text-4xl font-medium tracking-tight text-cream sm:text-5xl"><SewnText text="Find their next favourite outfit." /></h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-cream/75">Fresh drops, everyday essentials and festive favourites — all picked with comfort first.</p>
             <Button asChild variant="sunshine" size="lg" className="mt-6"><Link href="/shop">Explore all styles <ArrowRight className="h-4 w-4" /></Link></Button>
           </div>

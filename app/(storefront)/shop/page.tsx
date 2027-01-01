@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { api } from "@/convex/_generated/api";
 import { ProductGrid, type ProductCardData } from "@/components/site/product-card";
 import { Badge, Button, EmptyState, Input, Select, SheetContent, Dialog, DialogTitle, Skeleton } from "@/components/ui";
@@ -321,7 +322,7 @@ function ShopContent() {
           <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h1 className="mt-2 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">
-                {isNew ? "New arrivals" : isBest ? "Best sellers" : category ? (facets?.categories.find((c) => c.slug === category)?.name ?? "Shop") : "Shop all styles"}
+                <SewnText text={isNew ? "New arrivals" : isBest ? "Best sellers" : category ? (facets?.categories.find((c) => c.slug === category)?.name ?? "Shop") : "Shop all styles"} stitched />
               </h1>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
                 Playful, comfy and ready for whatever the day brings. Filter by size, price and category to find their next favourite.

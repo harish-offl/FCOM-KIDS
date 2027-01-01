@@ -425,6 +425,59 @@ body:has(.intro-playing) [data-brand-logo] {
   }
 }
 
+/* ── Scroll stitching ── the opening film's gold thread, carried down the page (components/scroll.tsx) */
+.stitches {
+  background: repeating-linear-gradient(90deg, #c8963e 0 12px, transparent 12px 18px);
+}
+.needle {
+  border-radius: 50%;
+  background: linear-gradient(90deg, #f3d48a, #8d6421);
+}
+.thread-backdrop {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(200 150 62 / 0.28);
+}
+.sewn-mask {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for descenders, without changing the line height. */
+  padding: 0.12em 0.04em 0.2em;
+  margin: -0.12em -0.04em -0.2em;
+  vertical-align: top;
+}
+.sewn-word {
+  display: inline-block;
+}
+.sewn-thread {
+  display: block;
+  width: min(9rem, 60%);
+  height: 3px;
+  margin-top: 0.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sewn-word {
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sewn-thread {
+    transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s;
+  }
+  .unveil-cloth {
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* Also held while the opening film covers the page, so nothing plays unseen. */
+  .sewn:not([data-in]) .sewn-word,
+  body:has(.intro-screen:not(.intro-landing, .intro-fading)) .sewn-word {
+    transform: translateY(125%) rotate(5deg);
+  }
+  .sewn:not([data-in]) .sewn-thread,
+  body:has(.intro-screen:not(.intro-landing, .intro-fading)) .sewn-thread {
+    clip-path: inset(0 100% 0 0);
+  }
+  .unveil:not([data-in]) .unveil-cloth {
+    clip-path: inset(48% 0 48% 0);
+  }
+}
+
 @layer base {
   * {
     border-color: var(--border);

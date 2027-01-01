@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { api } from "@/convex/_generated/api";
 import { useSite } from "@/components/site-provider";
 import { Button, Input, Textarea } from "@/components/ui";
@@ -69,7 +70,7 @@ export default function ContactPage() {
             <span className="text-fg">Contact</span>
           </nav>
           <p className="eyebrow mt-5 text-link">We’d love to hear from you</p>
-          <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Say hello.</h1>
+          <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl"><SewnText text="Say hello." stitched /></h1>
           <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">Questions about sizing, an order, bulk purchase or just want to share a happy picture? Drop us a line and our Madurai team will help.</p>
         </div>
       </section>

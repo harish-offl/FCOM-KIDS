@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { useWishlist } from "@/components/wishlist-provider";
 import { Badge, Button, EmptyState, Skeleton } from "@/components/ui";
 import { formatINR } from "@/lib/utils";
@@ -21,7 +22,7 @@ export default function WishlistPage() {
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-link">Saved for later</p>
-              <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Your wishlist.</h1>
+              <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl"><SewnText text="Your wishlist." stitched /></h1>
               <p className="mt-3 max-w-lg text-sm text-muted sm:text-base">All the comfy favourites you’ve hearted, in one place — on this device.</p>
             </div>
             {items && items.length > 0 ? (

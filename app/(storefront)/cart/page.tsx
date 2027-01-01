@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { CheckoutProgress } from "@/components/checkout/checkout-progress";
@@ -136,7 +137,7 @@ export default function CartPage() {
         <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow text-link">Almost there</p>
-            <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Your shopping bag</h1>
+            <h1 className="mt-1.5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl"><SewnText text="Your shopping bag" stitched /></h1>
           </div>
           <button type="button" onClick={() => { clearCart(); setAppliedCoupon(""); toast.info("Shopping bag cleared"); }} className="text-xs font-semibold text-muted underline-offset-2 hover:text-crimson hover:underline">
             Clear bag

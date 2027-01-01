@@ -1,5 +1,6 @@
 "use client";
 
+import { SewnText } from "@/components/scroll";
 import { api } from "@/convex/_generated/api";
 import { Button, Input } from "@/components/ui";
 import { cn, formatINR, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, statusBadgeClass, titleCase } from "@/lib/utils";
@@ -78,7 +79,7 @@ export default function TrackOrderPage() {
       <section className="relative overflow-hidden border-b border-border bg-card/40">
         <div className="container-page relative py-12 sm:py-16">
           <p className="eyebrow text-link">Where’s my parcel?</p>
-          <h1 className="mt-2 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl">Track your order.</h1>
+          <h1 className="mt-2 font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-5xl"><SewnText text="Track your order." stitched /></h1>
           <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">Enter your order number and the mobile number you used at checkout to see live status and delivery updates.</p>
 
           <form onSubmit={submit} noValidate className="mt-7 grid max-w-2xl gap-3 rounded-brand border border-border bg-card p-4 shadow-soft sm:grid-cols-[1.1fr_1fr_auto] sm:items-end sm:p-5">

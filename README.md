@@ -66,7 +66,7 @@ The project is already wired for a **local anonymous Convex deployment** (no Con
 npx convex dev
 ```
 
-This runs a local backend (default `http://127.0.0.1:3210`, site `:3211`, dashboard `http://127.0.0.1:6790`), pushes `convex/` functions, and writes `.env.local` with `CONVEX_DEPLOYMENT`, `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_CONVEX_SITE_URL`. Keep it running while developing.
+This runs a local backend (default `http://127.0.0.1:3210`, site `:3211`, dashboard `http://127.0.0.1:6790`), pushes `convex/` functions, and writes `.env.local` with `CONVEX_DEPLOYMENT`, `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_CONVEX_SITE_URL`. Stop it once setup and seeding are done: `npm run dev` starts both this backend and the website.
 
 To use Convex Cloud instead, run `npx convex login` then `npx convex dev --configure=existing` / `npx convex dev` and select your project.
 
@@ -159,7 +159,8 @@ If Razorpay keys are absent, COD and manual UPI still work. Toggle methods in **
 | `npm run start` | Serve production build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm run dev:backend` | `convex dev` |
+| `npm run dev:backend` | Convex backend only |
+| `npm run dev:web` | Next.js only (needs the backend already running) |
 
 ### Useful Convex commands
 
